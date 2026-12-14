@@ -1,0 +1,107 @@
+---js
+{
+  layout: "base.njk",
+  permalink: "/mail-in.html",
+  title: "Mail-in repairs | Free diagnosis | FastFixIt Electronics",
+  ogTitle: "Mail-in repair | FastFixIt Electronics",
+  description: "Can't get to the bench in Kinston, NC? Mail your console, controller, handheld or laptop in. Free diagnosis, a written quote before work and a 90-day warranty.",
+  nav: "mail",
+  eleventyComputed: {
+    schema: (data) => [
+      { "@type": "BreadcrumbList", itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: data.site.url + "/" },
+        { "@type": "ListItem", position: 2, name: "Mail-in repairs", item: data.site.url + "/mail-in.html" }
+      ] }
+    ]
+  }
+}
+---
+<section class="page-head">
+  <div class="wrap split">
+    <div>
+      <p class="crumbs"><a href="./">Home</a> / Mail-in</p>
+      <h1>Mail it in.</h1>
+      <p class="lede">Can't get to the bench? Ship the device. Free diagnosis, a written quote before any work, and the same {{ site.times.warrantyDays }}-day warranty as a drop-off.</p>
+      <div class="actions">
+        <a class="btn" href="request.html?mode=mail#request-form">Start a mail-in request</a>
+        <a class="btn btn-line" href="#how">How it works</a>
+      </div>
+    </div>
+    <figure class="photo">
+      {% pic "bench-wide", "A console motherboard on the repair bench, with tools nearby.", "(max-width: 860px) 100vw, 45vw", "eager" %}
+      <figcaption>Same bench, same test, same warranty.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec wash" id="how">
+  <div class="wrap">
+    <div class="head">
+      <h2>How it works</h2>
+      <p class="lede">Nothing gets repaired until you approve the quote.</p>
+    </div>
+    <ol class="steps">
+      <li><strong>Send the request</strong><span>Choose "Mail it in", describe what the device is doing, add a photo if you have one, and give the return address.</span></li>
+      <li><strong>Wait for my reply</strong><span>I send the shipping address, packing notes and a reference for the box. Please don't ship before you have it.</span></li>
+      <li><strong>Pack it and ship it</strong><span>Put the reference inside, then reply with the carrier and tracking number.</span></li>
+      <li><strong>Diagnosis and quote</strong><span>Free, usually {{ site.times.diagnosis }} after it arrives. You approve the written quote, or it comes back unrepaired.</span></li>
+      <li><strong>Repair, test, return</strong><span>Most repairs take {{ site.times.repair }}. I quote return shipping before it goes back, and send tracking when it leaves.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="packing">
+  <div class="wrap cols">
+    <div class="svc">
+      <h2>What to pack</h2>
+      <ul>
+        <li>The device</li>
+        <li>The charger, cable, controller or SD card if it belongs with it</li>
+        <li>A note inside the box with your reference</li>
+        <li>The original box, or a snug inner box inside a larger one</li>
+        <li>Padding on every side, nothing loose</li>
+      </ul>
+    </div>
+    <div class="svc" id="shipping">
+      <h2>Shipping &amp; returns</h2>
+      <ul>
+        <li>You pay inbound shipping. I quote return shipping before anything ships back.</li>
+        <li>The shop address comes in my reply to your request. It isn't published.</li>
+        <li>Insure the package if the device is valuable. I can't cover carrier damage.</li>
+        <li>Don't ship a swollen or damaged battery without talking to me first.</li>
+        <li>Keep your tracking number and reply with it after you ship.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec wash" id="bench">
+  <div class="wrap split">
+    <div>
+      <h2>Same bench, same standard</h2>
+      <p class="lede">Mail-in repairs get the same diagnosis, written quote, repair and testing as a drop-off, at the same price. If it can't be fixed for a sensible cost, you get a straight explanation and the device back.</p>
+      <div class="callout" style="margin-top:32px">
+        <h3>{{ site.times.warrantyDays }}-day warranty</h3>
+        <p>Every repair comes with {{ site.times.warrantyDays }} days on my workmanship, in writing. If the repair fails, I fix it. New damage after the repair, like drops or liquid, isn't covered.</p>
+      </div>
+    </div>
+    <div class="pair">
+      <figure>{% pic "bench-hdmi", "An HDMI port on a game console board.", "(max-width: 860px) 50vw, 25vw" %}<figcaption>HDMI ports</figcaption></figure>
+      <figure>{% pic "bench-stick", "The charge port board inside a Nintendo Switch.", "(max-width: 860px) 50vw, 25vw" %}<figcaption>Charge ports</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec mat" id="contact">
+  <div class="wrap">
+    <div class="head">
+      <h2>Ready to send it?</h2>
+      <p class="lede">Start the request. I'll reply with the shipping address, packing notes and your reference.</p>
+    </div>
+    <div class="actions">
+      <a class="btn btn-white" href="request.html?mode=mail#request-form">Start a mail-in request</a>
+      <a href="tel:{{ site.phone | tel }}">Call or text {{ site.phone }}</a>
+    </div>
+    <p class="small" style="margin:20px 0 0">Email <a href="mailto:{{ site.email }}">{{ site.email }}</a> · {{ site.hours }}</p>
+  </div>
+</section>

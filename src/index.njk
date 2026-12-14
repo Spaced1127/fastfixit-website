@@ -1,0 +1,231 @@
+---js
+{
+  layout: "base.njk",
+  permalink: "/index.html",
+  canonical: "/",
+  title: "Console & Controller Repair in Kinston, NC | FastFixIt Electronics",
+  ogTitle: "FastFixIt Electronics: a repair bench, not a storefront",
+  description: "Board-level console, controller and computer repair in Kinston, NC. HDMI ports from $100 + parts, stick drift from $40. Free diagnosis and a 90-day warranty.",
+  scripts: ["data.js", "estimator.js"],
+  faq: [
+    { q: "Why are your prices lower than other shops?", a: "There's no shop lease, no showroom and no counter staff. It's one bench in Kinston, by appointment. The microscope, rework station, testing and 90-day warranty are the same. The building just isn't in the price." },
+    { q: "Do you charge to look at it?", a: "No. Diagnosis is free. If I can't find the fault, you still get a written explanation and pay nothing." },
+    { q: "How long does a repair take?", a: "Diagnosis is usually 24–48 hours after I have the device. Most repairs are done 2–5 business days after you approve the quote. If a part has to be ordered, I'll tell you the day I know." },
+    { q: "Do you use genuine parts?", a: "Genuine where they're available and make sense. Where they aren't, I use matched-spec parts and tell you which. The part goes on your invoice." },
+    { q: "Will I lose my data?", a: "Most hardware repairs don't touch storage, but back up anything you can't lose before you drop off. I never ask for account passwords. If a test needs a login, you type it in." },
+    { q: "Can you fix liquid damage?", a: "Often. I clean the corrosion and repair the parts it damaged, but I won't promise a result before I've seen the board. Liquid travels, and corrosion can hide under shields." },
+    { q: "Do you work on modded consoles?", a: "Hardware repairs, yes. I don't install or support pirated software." },
+    { q: "Can I mail my device in?", a: "Yes. <a href=\"mail-in.html\">Mail-in repair</a> works the same way: free diagnosis, written quote, then the repair. I confirm the return shipping cost before anything ships back." },
+    { q: "What if it can't be fixed?", a: "You get a straight answer and your device back, with nothing to pay. I'll also tell you if a part isn't available or the repair would cost more than the device is worth." },
+    { q: "What does the 90-day warranty cover?", a: "My workmanship on the repair, in writing. If the repair fails within 90 days, I'll fix it. New damage after the repair, such as drops or liquid, isn't covered." }
+  ],
+  eleventyComputed: {
+    schema: (data) => [data.faq && { "@type": "FAQPage", mainEntity: data.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a.replace(/<[^>]+>/g, "") } })) }]
+  }
+}
+---
+<section class="hero">
+  <div class="wrap hero-in">
+    <div>
+      <h1>A repair bench, not a storefront.</h1>
+      <p class="lede">Consoles, controllers, handhelds and computers, repaired at board level in {{ site.city }}, {{ site.region }}. No shop rent goes into your bill.</p>
+      <div class="actions">
+        <a class="btn" href="request.html">Start a repair</a>
+        <a class="btn btn-line" href="#estimate">Check a price</a>
+      </div>
+      <ul class="hero-facts">
+        <li>Free diagnosis</li>
+        <li>Written quote before any work</li>
+        <li>{{ site.times.warrantyDays }}-day warranty</li>
+      </ul>
+    </div>
+    <figure class="hero-photo" data-rotate>
+      {% pic "bench-solder", "A replacement HDMI port soldered onto a console board, close up on the blue bench mat.", "(max-width: 860px) 100vw, 40vw", "eager", "on" %}
+      {% pic "ps5-hdmi-port", "A PS5 HDMI port after replacement on the repair bench.", "(max-width: 860px) 100vw, 40vw", "defer" %}
+      {% pic "bench-stick", "The charge port board inside a Nintendo Switch.", "(max-width: 860px) 100vw, 40vw", "defer" %}
+    </figure>
+  </div>
+</section>
+
+<section class="sec" aria-label="Starting prices">
+  <div class="wrap prices">
+    <div class="prices-row">
+      <div class="price"><a href="ps5-hdmi-repair-kinston.html"><b>${{ site.prices.hdmi }}<small>+ parts</small></b><span>PS5 &amp; Xbox HDMI port</span></a></div>
+      <div class="price"><a href="switch-drift-repair-kinston.html"><b>${{ site.prices.drift }}<small>+ parts</small></b><span>Stick drift, Switch &amp; controllers</span></a></div>
+      <div class="price"><a href="services.html"><b>${{ site.prices.noPower }}<small>from</small></b><span>Won't power on</span></a></div>
+    </div>
+    <p class="prices-note">Shops nearby quote {{ site.prices.storefrontHdmi }} for the same HDMI job. Starting labor prices; the written quote after diagnosis is the final word.</p>
+  </div>
+</section>
+
+<section class="sec mat" id="estimate">
+  <div class="wrap">
+    <div class="head">
+      <h2>What's it doing?</h2>
+      <p class="lede">Pick the device and the symptom to see what I'd check, how long it usually takes and where the price starts.</p>
+    </div>
+    <div class="est" data-estimator>
+      <div>
+        <fieldset>
+          <legend>Device</legend>
+          <div class="chips" data-device-chips></div>
+        </fieldset>
+        <fieldset>
+          <legend>Symptom</legend>
+          <div class="chips" data-fault-chips></div>
+          <p class="est-hint" data-fault-hint>Choose the closest symptom.</p>
+        </fieldset>
+      </div>
+      <aside class="ticket" aria-label="Estimate">
+        <h3>Your estimate</h3>
+        <dl>
+          <div><dt>Device</dt><dd data-ticket-device>—</dd></div>
+          <div><dt>Symptom</dt><dd data-ticket-fault>Choose a symptom</dd></div>
+          <div><dt>What I'd check</dt><dd class="check" data-ticket-check>—</dd></div>
+          <div><dt>Typical time</dt><dd data-ticket-time>—</dd></div>
+          <div class="price-row"><dt>Starting price</dt><dd data-ticket-price>—</dd></div>
+        </dl>
+        <a class="btn" href="request.html#request-form" data-ticket-cta>Start a repair</a>
+        <p class="fine">Diagnosis is free. You approve a written quote before any work starts.</p>
+      </aside>
+    </div>
+    <noscript><p>The estimate needs JavaScript. See <a href="services.html">services and prices</a> or <a href="request.html">start a repair</a>.</p><style>.est{display:none}</style></noscript>
+    <p class="sr" aria-live="polite" data-estimate-status></p>
+  </div>
+</section>
+
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="head">
+      <h2>What I fix</h2>
+      <p class="lede">The jobs that need a microscope and some patience. If it isn't the kind of repair I do well, I'll tell you up front.</p>
+    </div>
+    <div class="cols">
+      <div class="svc">
+        <h3>Game consoles</h3>
+        <ul>
+          <li>HDMI port replacement</li>
+          <li>Won't power on or won't boot</li>
+          <li>Overheating and thermal service</li>
+          <li>Disc drives</li>
+          <li>Liquid damage</li>
+          <li>Retro recaps and output mods</li>
+        </ul>
+      </div>
+      <div class="svc">
+        <h3>Controllers &amp; handhelds</h3>
+        <ul>
+          <li>Stick drift and Hall-effect upgrades</li>
+          <li>Buttons and triggers</li>
+          <li>Screens</li>
+          <li>Charge ports and batteries</li>
+          <li>Liquid damage</li>
+        </ul>
+      </div>
+      <div class="svc">
+        <h3>Laptops &amp; desktops</h3>
+        <ul>
+          <li>No power, no display</li>
+          <li>Charge ports</li>
+          <li>Keyboards and trackpads</li>
+          <li>Fans and thermal service</li>
+          <li>Storage upgrades</li>
+        </ul>
+      </div>
+      <div class="svc">
+        <h3>Board-level work</h3>
+        <ul>
+          <li>Microsoldering</li>
+          <li>Trace and pad repair</li>
+          <li>USB-C and charge circuits</li>
+          <li>Failed repairs from other shops</li>
+        </ul>
+      </div>
+    </div>
+    <p class="small" style="margin-top:28px"><a href="services.html">Full service list and prices</a></p>
+  </div>
+</section>
+
+<section class="sec wash" id="process">
+  <div class="wrap">
+    <div class="head">
+      <h2>How a repair works</h2>
+      <p class="lede">You know what it costs before I start, and you hear from me if anything changes.</p>
+    </div>
+    <ol class="steps">
+      <li><strong>Drop off or mail in</strong><span>Book a drop-off in {{ site.city }}, or ship it.</span></li>
+      <li><strong>Free diagnosis</strong><span>Usually {{ site.times.diagnosis }}.</span></li>
+      <li><strong>Written quote</strong><span>You approve it, or take it back for free.</span></li>
+      <li><strong>Repair</strong><span>Most take {{ site.times.repair }}.</span></li>
+      <li><strong>Test and pick up</strong><span>Tested before it leaves, with a {{ site.times.warrantyDays }}-day warranty.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="work">
+  <div class="wrap">
+    <div class="head">
+      <h2>Recent bench work</h2>
+      <p class="lede">Real repairs from this bench.</p>
+    </div>
+    <div class="strip">
+      <figure>{% pic "ps5-rear-before", "The rear of a PS5 with the HDMI port pushed into the shell.", "280px" %}<figcaption>PS5 HDMI port pushed in</figcaption></figure>
+      <figure>{% pic "ps5-rear-after", "The rear of the same PS5 after the HDMI port was replaced.", "280px" %}<figcaption>Same PS5, new port</figcaption></figure>
+      <figure>{% pic "some-else-attempted", "A console board showing a previous repair attempt around the HDMI port.", "280px" %}<figcaption>Another shop's attempt</figcaption></figure>
+      <figure>{% pic "after-we-fixed", "A console HDMI port repaired and cleaned at the bench.", "280px" %}<figcaption>Cleaned up and fixed</figcaption></figure>
+      <figure>{% pic "xbox-hdmi-removed", "An Xbox Series S board with the HDMI port removed for replacement.", "280px" %}<figcaption>Xbox Series S, port removed</figcaption></figure>
+      <figure>{% pic "switch-liquid-damage", "Corrosion on a Nintendo Switch board after liquid damage.", "280px" %}<figcaption>Switch liquid damage</figcaption></figure>
+      <figure>{% pic "ps5-dusty-fan", "A dusty PS5 cooling fan before thermal service.", "280px" %}<figcaption>PS5 fan before cleaning</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec wash" id="testing">
+  <div class="wrap split">
+    <div>
+      <h2>Tested before it leaves</h2>
+      <p class="lede">Not a quick power-on. Every repair goes through the checks that fit the device.</p>
+      <div class="callout" style="margin-top:32px">
+        <h3>{{ site.times.warrantyDays }}-day warranty</h3>
+        <p>Every repair comes with {{ site.times.warrantyDays }} days on my workmanship, in writing. If the repair fails, I fix it. New damage after the repair, like drops or liquid, isn't covered.</p>
+      </div>
+    </div>
+    <dl class="tests">
+      <div><dt>Power</dt><dd>Boot, idle, load, sleep and wake. Charging and battery health on portables.</dd></div>
+      <div><dt>Video and audio</dt><dd>Every output, on a known-good display.</dd></div>
+      <div><dt>Inputs</dt><dd>Buttons, sticks, triggers, touch, keyboard and trackpad. Stick dead zones are measured.</dd></div>
+      <div><dt>Wireless</dt><dd>Wi-Fi, Bluetooth and controller pairing.</dd></div>
+      <div><dt>Heat</dt><dd>Fan behavior and temperatures at idle and under load.</dd></div>
+      <div><dt>Stability</dt><dd>A long run with a real game or workload, where the device allows.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="head"><h2>Questions</h2></div>
+    <div class="faq">
+      {%- for f in faq %}
+      <details><summary>{{ f.q }}</summary><div><p>{{ f.a | safe }}</p></div></details>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="sec wash" id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2>Tell me what's broken</h2>
+      <p class="lede">Send the device, the symptom and a photo if you have one. I reply within one business day.</p>
+      <p class="small" style="margin:0">Call or text</p>
+      <a class="big-phone" href="tel:{{ site.phone | tel }}">{{ site.phone }}</a>
+      <div class="actions"><a class="btn" href="request.html">Start a repair</a></div>
+    </div>
+    <dl class="contact-list">
+      <div><dt>Email</dt><dd><a href="mailto:{{ site.email }}">{{ site.email }}</a></dd></div>
+      <div><dt>Drop-off</dt><dd>{{ site.city }}, {{ site.region }}, by appointment</dd></div>
+      <div><dt>Hours</dt><dd>{{ site.hours }}</dd></div>
+      <div><dt>Mail-in</dt><dd><a href="mail-in.html">Anywhere in the US</a></dd></div>
+    </dl>
+  </div>
+</section>

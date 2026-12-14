@@ -1,0 +1,19 @@
+---
+permalink: /assets/js/config.js
+eleventyExcludeFromCollections: true
+---
+/* Generated from src/_data/site.json when the site is built. Edit that file, not this one. */
+window.FFI_CONFIG = {
+  phone: {{ site.phone | json | safe }},
+  email: {{ site.email | json | safe }},
+  city: {{ site.city | json | safe }},
+  region: {{ site.region | json | safe }},
+  country: "US",
+  hours: {{ site.hours | json | safe }},
+  formEndpoint: {{ site.formEndpoint | json | safe }},
+  turnstileSiteKey: {{ site.turnstileSiteKey | json | safe }},
+  siteUrl: {{ site.url | json | safe }},
+  trackerUrl: {{ site.trackerUrl | json | safe }},
+  reviewUrl: {{ site.reviewUrl | json | safe }},
+  cloudflareAnalyticsToken: {{ site.cloudflareAnalyticsToken | json | safe }}
+};

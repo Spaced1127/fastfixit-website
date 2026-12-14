@@ -1,0 +1,45 @@
+/* Printable review card (review.html): 3.5 x 2 in. Card colors are fixed for print. */
+[hidden] { display: none !important; }
+.rv { padding-top: 20px; padding-bottom: 64px; }
+.rv-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 20px; border-bottom: 1px solid var(--line); margin-bottom: 36px; }
+.rv-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+.rv-brand img { border-radius: 50%; }
+.rv-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 32px; margin-bottom: 20px; }
+.rv-head > div:first-child { max-width: 40rem; }
+.rv-head h1 { font-size: clamp(2.4rem, 5vw, 3.5rem); }
+.rv-head p { margin: 0; }
+.rv code { font-size: .875em; background: var(--wash); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+
+.review-stage { display: flex; justify-content: center; padding: 40px 0; background: var(--wash); border-radius: var(--r); overflow-x: auto; }
+.review-card {
+  width: 3.5in; height: 2in; flex: none;
+  background: #fff; color: #17191c;
+  border: 1px solid #d9dde2; border-radius: 10px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .14);
+  padding: .16in;
+  display: flex; flex-direction: column; justify-content: space-between;
+  font-family: var(--body);
+}
+.review-card__top { display: flex; align-items: center; gap: 8px; }
+.review-card__top img { width: 28px; height: 28px; border-radius: 50%; }
+.review-card__name { margin: 0; font-size: 10px; font-weight: 700; color: #000; }
+.review-card__tag { margin: 1px 0 0; font-size: 6.5px; color: #5a6068; text-transform: uppercase; letter-spacing: .08em; }
+.review-card__body { display: flex; align-items: center; gap: 10px; flex: 1; padding: 6px 0; }
+.review-card__copy { flex: 1; }
+.review-card__copy h2 { margin: 0 0 3px; font: 700 15px/1.05 var(--display); color: #000; }
+.review-card__copy p { margin: 0; font-size: 8.5px; line-height: 1.35; color: #4b5158; }
+.review-card__qr { width: .95in; height: .95in; flex: none; display: grid; place-items: center; }
+.review-card__qr svg { width: 100%; height: 100%; display: block; }
+.review-qr__empty { font-size: 7px; color: #b42318; text-align: center; }
+.review-card__foot { margin: 0; padding-top: 3px; border-top: 1px solid #e1e4e8; font-size: 6.5px; color: #5a6068; }
+
+@media print {
+  @page { size: 3.5in 2in; margin: 0; }
+  html, body { background: #fff !important; }
+  body * { visibility: hidden; }
+  .review-card, .review-card * { visibility: visible; }
+  .rv-top, .rv-head, .rv .note, .skip { display: none !important; }
+  .rv { padding: 0; margin: 0; }
+  .review-stage { display: block; padding: 0; background: none; height: 2in; overflow: hidden; }
+  .review-card { position: absolute; left: 0; top: 0; width: 3.5in; height: 2in; margin: 0; border: 0; border-radius: 0; box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

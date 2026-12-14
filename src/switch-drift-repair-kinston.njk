@@ -1,0 +1,156 @@
+---js
+{
+  layout: "base.njk",
+  permalink: "/switch-drift-repair-kinston.html",
+  towns: ["Kinston", "La Grange", "Snow Hill", "Pink Hill", "Deep Run", "Dover", "Trenton", "Grifton"],
+  eleventyComputed: {
+    title: (data) => `Switch Drift Repair in Kinston, NC from $${data.site.prices.drift} | FastFixIt`,
+    ogTitle: "Switch and controller drift repair in Kinston, NC",
+    description: (data) => `From $${data.site.prices.drift} + parts in Kinston, NC: stick drift repair for Joy-Con, Switch Pro, DualSense and Xbox controllers. Free diagnosis, 90-day warranty.`,
+    faq: (data) => [
+      { q: "How much does Switch drift repair cost in Kinston?", a: `Stick drift repair starts at $${data.site.prices.drift} plus the replacement module. Diagnosis is free, and you get a written quote before any work starts.` },
+      { q: "How long does a drift repair take?", a: "Most controllers are done 1–2 business days after you approve the quote, once the module is in stock. If it has to be ordered, I'll tell you the day I know." },
+      { q: "Do you fix Joy-Con drift?", a: "Yes. Joy-Con, Switch Pro, DualSense, Xbox and other controllers get a new stick module, calibration, and a button and trigger test." },
+      { q: "Will cleaning fix it?", a: "Sometimes, for a short while. Drift comes back when the track inside the module is worn, so replacing the module is the lasting fix." },
+      { q: "Can I mail a controller in?", a: "Yes. Controllers are small and cheap to ship. Send a request first and I'll reply with the address and the return shipping cost. <a href=\"mail-in.html\">How mail-in works</a>." },
+      { q: "Is the repair covered by a warranty?", a: `Yes. ${data.site.times.warrantyDays} days on my workmanship, in writing. If the stick I fitted fails in that time, I fix it. New damage after the repair, like drops or liquid, isn't covered.` }
+    ],
+    schema: (data) => {
+      const url = data.site.url;
+      const page = url + "/switch-drift-repair-kinston.html";
+      const list = (v) => (Array.isArray(v) ? v : []);
+      const strip = (h) => String(h).replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+      return [
+        {
+          "@type": "Service",
+          "@id": page + "#service",
+          name: "Switch and controller stick drift repair in Kinston, NC",
+          serviceType: "Game controller stick drift repair",
+          description: "Stick module replacement and calibration for Joy-Con, Switch Pro, DualSense and Xbox controllers. Starting labor price, plus parts and tax.",
+          provider: { "@id": url + "/#business" },
+          areaServed: list(data.towns).map((name) => ({ "@type": "City", name, containedInPlace: { "@type": "State", name: "North Carolina" } })),
+          offers: { "@type": "Offer", priceCurrency: "USD", priceSpecification: { "@type": "PriceSpecification", priceCurrency: "USD", minPrice: data.site.prices.drift } }
+        },
+        { "@type": "FAQPage", mainEntity: list(data.faq).map((f) => ({ "@type": "Question", name: strip(f.q), acceptedAnswer: { "@type": "Answer", text: strip(f.a) } })) },
+        { "@type": "BreadcrumbList", itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: url + "/" },
+          { "@type": "ListItem", position: 2, name: "Services & prices", item: url + "/services.html" },
+          { "@type": "ListItem", position: 3, name: "Switch and controller drift repair in Kinston", item: page }
+        ] }
+      ];
+    }
+  }
+}
+---
+<section class="page-head">
+  <div class="wrap">
+    <p class="crumbs"><a href="./">Home</a> / <a href="services.html">Services &amp; prices</a> / Stick drift repair</p>
+    <h1>Switch and controller drift repair in {{ site.city }}</h1>
+    <p class="lede">If the stick moves on its own or calibration won't hold, the module is worn. I replace it, recalibrate, and test the buttons and triggers before it goes back. From ${{ site.prices.drift }} + parts.</p>
+    <div class="actions">
+      <a class="btn" href="request.html?device=controller&amp;fault=drift">Get a drift quote</a>
+      <a class="btn btn-line" href="mail-in.html">How mail-in works</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="symptoms">
+  <div class="wrap split">
+    <div>
+      <h2>Drift is wear, not dust</h2>
+      <p>A stick module reads position from a track inside it. The track wears, the resting point moves, and the console sees movement that isn't there. Replacing the module fixes the worn part. For the longest fix, ask about Hall-effect sticks.</p>
+      <ul class="list">
+        <li>Cursor or camera moves on its own</li>
+        <li>Character walks without input</li>
+        <li>Drift comes back after cleaning or calibration</li>
+        <li>Stick feels loose or gritty, or clicks</li>
+        <li>One direction won't reach full range</li>
+        <li>Joy-Con, Switch Pro, DualSense, Xbox and more</li>
+      </ul>
+    </div>
+    <figure class="photo">
+      {% pic "bench-stick", "The charge port board inside a Nintendo Switch.", "(max-width: 860px) 100vw, 560px", "eager" %}
+    </figure>
+  </div>
+</section>
+
+<section class="sec wash" id="price">
+  <div class="wrap">
+    <div class="head">
+      <h2>What it costs</h2>
+      <p class="lede">Labor starts at ${{ site.prices.drift }}. The replacement module is extra and listed on your written quote. Not every controller needs a new module: I test first and tell you what I found.</p>
+    </div>
+    <div class="scroll">
+      <table class="rates">
+        <thead>
+          <tr><th scope="col">Job</th><th scope="col">What's included</th><th scope="col">Price</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Stick drift repair</th><td>Module replaced, stick recalibrated, buttons and triggers tested</td><td><span class="amt">${{ site.prices.drift }}</span><br><span class="small">+ parts</span></td></tr>
+          <tr><th scope="row">Hall-effect upgrade</th><td>For controllers that support it; the price depends on the module</td><td>Quoted</td></tr>
+          <tr><th scope="row">Diagnosis</th><td>Tested on a known-good console before any parts are ordered</td><td>Free</td></tr>
+          <tr><th scope="row">Warranty</th><td>{{ site.times.warrantyDays }} days on my workmanship, in writing</td><td>Included</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:16px 0 0">Starting labor price, + parts and tax. The written quote is the final word.</p>
+  </div>
+</section>
+
+<section class="sec" id="process">
+  <div class="wrap">
+    <div class="head">
+      <h2>How it works</h2>
+      <p class="lede">You know what it costs before I start.</p>
+    </div>
+    <ol class="steps">
+      <li><strong>Send the symptom</strong><span>Which controller, and what the stick does.</span></li>
+      <li><strong>Drop off or mail in</strong><span>By appointment in {{ site.city }}, or ship it.</span></li>
+      <li><strong>Free diagnosis</strong><span>Usually {{ site.times.diagnosis }}.</span></li>
+      <li><strong>Written quote, then repair</strong><span>Most controllers take 1–2 business days after you approve.</span></li>
+      <li><strong>Test and pick up</strong><span>Dead zones measured, every button and trigger checked.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec wash" id="area">
+  <div class="wrap split">
+    <div>
+      <h2>Drop-off and mail-in</h2>
+      <p>The bench is in {{ site.city }}, and drop-off is by appointment. I also make scheduled trips to <a href="greenville-console-repair.html">Greenville</a> and <a href="goldsboro-console-repair.html">Goldsboro</a>. Controllers are small, so mail-in is cheap from anywhere in the US.</p>
+      <p class="small">Console lost its picture? See <a href="ps5-hdmi-repair-kinston.html">PS5 and Xbox HDMI repair</a>.</p>
+    </div>
+    <dl class="contact-list">
+      <div><dt>Drop-off</dt><dd>{{ site.city }}, {{ site.region }}, by appointment</dd></div>
+      <div><dt>Local area</dt><dd>{{ towns | join(", ") }}</dd></div>
+      <div><dt>Mail-in</dt><dd><a href="mail-in.html">How mail-in works</a></dd></div>
+      <div><dt>Calls and texts</dt><dd>{{ site.hours }}</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="head"><h2>Drift repair questions</h2></div>
+    <div class="faq">
+      {%- for f in faq %}
+      <details><summary>{{ f.q }}</summary><div><p>{{ f.a | safe }}</p></div></details>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="sec mat" id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2>Tell me what the stick is doing</h2>
+      <p class="lede">Which controller, and what it does. I reply within one business day.</p>
+      <div class="actions"><a class="btn btn-white" href="request.html?device=controller&amp;fault=drift">Get a drift quote</a></div>
+    </div>
+    <div>
+      <p class="small" style="margin:0">Call or text</p>
+      <a class="big-phone" href="tel:{{ site.phone | tel }}">{{ site.phone }}</a>
+      <p style="margin:0">{{ site.hours }}. Free diagnosis, {{ site.times.warrantyDays }}-day warranty.</p>
+    </div>
+  </div>
+</section>

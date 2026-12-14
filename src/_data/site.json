@@ -1,0 +1,35 @@
+{
+  "name": "FastFixIt Electronics",
+  "legalName": "FastFixIt Electronics, LLC",
+  "owner": "Michael",
+  "url": "https://fastfixitelectronics.com",
+
+  "phone": "252-320-1212",
+  "email": "repairs@fastfixitelectronics.com",
+  "hours": "Mon–Sat, 9 AM–7 PM",
+  "hoursSchema": ["Mo-Sa 09:00-19:00"],
+
+  "city": "Kinston",
+  "region": "NC",
+  "postalCode": "28501",
+  "areaServed": ["Kinston", "Greenville", "Goldsboro", "La Grange", "Snow Hill", "Deep Run", "Pink Hill", "Dover", "Grifton", "Trenton"],
+
+  "prices": {
+    "hdmi": 100,
+    "drift": 40,
+    "noPower": 79,
+    "storefrontHdmi": "$200+"
+  },
+  "times": {
+    "diagnosis": "24–48 hours",
+    "repair": "2–5 business days",
+    "warrantyDays": 90
+  },
+
+  "formEndpoint": "https://api.fastfixitelectronics.com/repair-request",
+  "turnstileSiteKey": "0x4AAAAAAGIeVmCJ8hgSB8JN",
+  "trackerUrl": "https://tracker.fastfixitelectronics.com",
+  "reviewUrl": "https://www.google.com/search?ludocid=536773036687506683&q=FastFixIt+Electronics+LLC",
+  "googleProfileUrl": "https://www.google.com/maps?cid=536773036687506683",
+  "cloudflareAnalyticsToken": ""
+}

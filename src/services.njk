@@ -1,0 +1,172 @@
+---js
+{
+  layout: "base.njk",
+  permalink: "/services.html",
+  title: "Services & prices | FastFixIt Electronics",
+  ogTitle: "Services and starting prices | FastFixIt Electronics",
+  description: "Console, controller, handheld and computer repair at board level in Kinston, NC. HDMI ports from $100 + parts, stick drift from $40. Free diagnosis, written quote, 90-day warranty.",
+  nav: "services",
+  eleventyComputed: {
+    schema: (data) => {
+      const url = data.site.url;
+      const offer = (min) => ({ "@type": "Offer", priceCurrency: "USD", priceSpecification: { "@type": "PriceSpecification", priceCurrency: "USD", minPrice: min } });
+      const svc = (name, desc, min) => ({ "@type": "Service", name, description: desc, provider: { "@id": url + "/#business" }, areaServed: data.site.city + ", " + data.site.region, offers: offer(min) });
+      return [
+        { "@type": "BreadcrumbList", itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: url + "/" },
+          { "@type": "ListItem", position: 2, name: "Services & prices", item: url + "/services.html" }
+        ] },
+        svc("Console HDMI port replacement", "PS5 and Xbox HDMI port replacement. Starting labor price, plus parts and tax.", data.site.prices.hdmi),
+        svc("Stick drift repair", "Stick drift repair for controllers and handhelds. Starting labor price, plus parts and tax.", data.site.prices.drift),
+        svc("Won't power on repair", "Repair for consoles, handhelds and computers that won't power on or won't boot. Starting labor price, plus parts and tax.", data.site.prices.noPower)
+      ];
+    }
+  }
+}
+---
+<section class="page-head">
+  <div class="wrap">
+    <p class="crumbs"><a href="./">Home</a> / Services &amp; prices</p>
+    <h1>What I fix, and what it costs.</h1>
+    <p class="lede">Most of my work is board-level: the port, the charge circuit, the trace, the stick module. I also take the straightforward jobs, and do them properly.</p>
+  </div>
+</section>
+
+<section class="sec wash" id="rates">
+  <div class="wrap">
+    <div class="head">
+      <h2>Starting prices</h2>
+      <p class="lede">The common jobs are priced here. Everything else is quoted after a free diagnosis.</p>
+    </div>
+    <div class="scroll">
+      <table class="rates">
+        <thead>
+          <tr><th scope="col">Job</th><th scope="col">Typical time</th><th scope="col">From</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row"><a href="ps5-hdmi-repair-kinston.html">HDMI port replacement</a><br><span class="small">PS5 and Xbox</span></th><td>2–4 days</td><td><span class="amt">${{ site.prices.hdmi }}</span><sup>*</sup></td></tr>
+          <tr><th scope="row"><a href="switch-drift-repair-kinston.html">Stick drift</a><br><span class="small">Controllers and handhelds</span></th><td>1–2 days</td><td><span class="amt">${{ site.prices.drift }}</span><sup>*</sup></td></tr>
+          <tr><th scope="row">Won't power on or won't boot<br><span class="small">Console, handheld or computer</span></th><td>2–5 days</td><td><span class="amt">${{ site.prices.noPower }}</span><sup>*</sup></td></tr>
+          <tr><th scope="row">Everything else<br><span class="small">After a free diagnosis</span></th><td>With the quote</td><td><span class="amt">Quoted</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin-top:16px">* Starting labor prices, + parts and tax. Times are business days after you approve the quote; diagnosis usually takes {{ site.times.diagnosis }} before that, and a part on order can add time. The written quote is the final word. Shops nearby quote {{ site.prices.storefrontHdmi }} for the same HDMI job.</p>
+    <p class="small" style="margin-bottom:0"><a href="request.html">Not listed? Ask about your device</a> · <a href="mail-in.html">Not local? How mail-in works</a> · <a href="ps5-hdmi-repair-kinston.html">Kinston HDMI repair</a> · <a href="greenville-console-repair.html">Greenville</a> · <a href="goldsboro-console-repair.html">Goldsboro</a></p>
+  </div>
+</section>
+
+<section class="sec" id="consoles">
+  <div class="wrap split">
+    <div class="svc">
+      <h2>Game consoles</h2>
+      <p class="lede">PS5, Xbox Series X|S, Switch, PS4, Xbox One and older systems. HDMI ports, power and heat are the usual suspects, but I test the whole path before replacing anything.</p>
+      <ul>
+        <li>HDMI port replacement</li>
+        <li>Won't power on or won't boot</li>
+        <li>Overheating and thermal service</li>
+        <li>Disc drives</li>
+        <li>Liquid damage</li>
+        <li>Retro recaps and output mods</li>
+      </ul>
+      <p>HDMI ports from ${{ site.prices.hdmi }} + parts. <a href="ps5-hdmi-repair-kinston.html">PS5 and Xbox HDMI repair</a></p>
+    </div>
+    <div class="pair">
+      <figure>{% pic "ps5-rear-before", "The rear of a PS5 with the HDMI port pushed into the shell.", "(max-width: 860px) 50vw, 25vw", "eager" %}<figcaption>Before: HDMI port pushed in</figcaption></figure>
+      <figure>{% pic "ps5-rear-after", "The rear of the same PS5 after the HDMI port was replaced.", "(max-width: 860px) 50vw, 25vw" %}<figcaption>After: same PS5, new port</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec wash" id="controllers">
+  <div class="wrap split">
+    <div class="svc">
+      <h2>Controllers &amp; handhelds</h2>
+      <p class="lede">DualSense, Xbox, Switch Pro, Joy-Con, Steam Deck, Switch Lite, DS and Vita. Controller work is usually quick. Handheld screens depend on the part being available.</p>
+      <ul>
+        <li>Stick drift and Hall-effect upgrades</li>
+        <li>Buttons and triggers</li>
+        <li>Screens</li>
+        <li>Charge ports and batteries</li>
+        <li>Liquid damage</li>
+      </ul>
+      <p>Stick drift from ${{ site.prices.drift }} + parts. <a href="switch-drift-repair-kinston.html">Switch and controller drift repair</a></p>
+    </div>
+    <figure class="photo">{% pic "bench-stick", "The charge port board inside a Nintendo Switch.", "(max-width: 860px) 100vw, 45vw" %}</figure>
+  </div>
+</section>
+
+<section class="sec" id="computers">
+  <div class="wrap split">
+    <div class="svc">
+      <h2>Laptops &amp; desktops</h2>
+      <p class="lede">I start at the power rail and work outward. If the board isn't worth repairing, I tell you before you spend anything.</p>
+      <ul>
+        <li>No power, no display</li>
+        <li>Charge ports</li>
+        <li>Keyboards and trackpads</li>
+        <li>Fans and thermal service</li>
+        <li>Storage upgrades</li>
+      </ul>
+      <p>Won't power on from ${{ site.prices.noPower }} + parts.</p>
+    </div>
+    <figure class="photo">{% pic "bench-wide", "A circuit board on the repair bench.", "(max-width: 860px) 100vw, 45vw" %}</figure>
+  </div>
+</section>
+
+<section class="sec wash" id="board-level">
+  <div class="wrap split">
+    <div class="svc">
+      <h2>Board-level work</h2>
+      <p class="lede">The microscope work that keeps a device going when the part isn't sold on its own: ports, charge circuits, corroded traces and lifted pads.</p>
+      <ul>
+        <li>Microsoldering</li>
+        <li>Trace and pad repair</li>
+        <li>USB-C and charge circuits</li>
+        <li>Failed repairs from other shops</li>
+      </ul>
+      <p>Quoted after diagnosis.</p>
+    </div>
+    <div class="pair">
+      <figure>{% pic "some-else-attempted", "A console board showing a previous repair attempt around the HDMI port.", "(max-width: 860px) 50vw, 25vw" %}<figcaption>A previous repair attempt</figcaption></figure>
+      <figure>{% pic "after-we-fixed", "A console HDMI port repaired and cleaned at the bench.", "(max-width: 860px) 50vw, 25vw" %}<figcaption>Cleaned up and repaired</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="scope">
+  <div class="wrap">
+    <div class="head">
+      <h2>What I don't take on</h2>
+      <p class="lede">I don't repair phones, tablets, TVs or audio gear. I'd rather point you somewhere else than do a job half-well.</p>
+    </div>
+    <div class="cols">
+      <div class="svc">
+        <h3>I won't</h3>
+        <ul>
+          <li>Install or support pirated software, or mod a console for piracy.</li>
+          <li>Promise a fix before I've seen the device. A symptom isn't a diagnosis.</li>
+          <li>Replace a whole board when a port or trace can be repaired properly.</li>
+          <li>Take a job I don't have the parts, tools or experience to finish.</li>
+        </ul>
+      </div>
+      <div class="callout" id="warranty">
+        <h3>{{ site.times.warrantyDays }}-day warranty</h3>
+        <p>Every repair comes with {{ site.times.warrantyDays }} days on my workmanship, in writing. If the repair fails, I fix it. New damage after the repair, like drops or liquid, isn't covered.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec mat" id="start">
+  <div class="wrap">
+    <div class="head">
+      <h2>Not sure it's worth fixing?</h2>
+      <p class="lede">Send the device and the symptom. Diagnosis is free, and you get a written quote before you commit to anything.</p>
+    </div>
+    <div class="actions">
+      <a class="btn btn-white" href="request.html">Start a repair</a>
+      <a href="tel:{{ site.phone | tel }}">Call or text {{ site.phone }}</a>
+    </div>
+  </div>
+</section>

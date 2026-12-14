@@ -1,0 +1,13 @@
+{
+  "name": "fastfixit-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve --port=3000"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "image-size": "^2.3.0"
+  }
+}

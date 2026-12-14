@@ -1,0 +1,51 @@
+---js
+{
+  layout: "base.njk",
+  permalink: "/admin.html",
+  title: "Request inbox | FastFixIt Electronics",
+  description: "Private request inbox.",
+  noindex: true,
+  bare: true,
+  scripts: ["admin.js"],
+  styles: ["pages/admin.css"]
+}
+---
+<div class="wrap adm">
+  <header class="adm-top">
+    <a class="adm-brand" href="./" aria-label="{{ site.name }} home">
+      <img src="assets/brand/badge-96.png" width="40" height="40" alt="">
+      <span><strong>FastFixIt</strong> <span class="muted">Request inbox</span></span>
+    </a>
+    <a class="btn btn-line btn-sm" href="./">Public site</a>
+  </header>
+
+  <div class="adm-head">
+    <h1>Repair requests</h1>
+    <p class="muted">Every website request, newest first. Mail-in requests include the return address and shipping details. This page isn't linked from the public site.</p>
+  </div>
+
+  <div class="alert" data-admin-alert hidden role="alert" tabindex="-1"></div>
+
+  <form class="adm-token" data-token-form>
+    <div class="field">
+      <label for="admin-token">Admin token</label>
+      <span class="hint">Set on the Worker with <code>npx wrangler secret put ADMIN_TOKEN</code>. It stays in this browser tab and is cleared when the tab closes.</span>
+      <input id="admin-token" type="password" autocomplete="off" required placeholder="Paste the ADMIN_TOKEN value">
+    </div>
+    <div class="form-submit">
+      <button class="btn" type="submit">Open inbox</button>
+    </div>
+  </form>
+
+  <div class="adm-actions" data-admin-actions hidden>
+    <button class="btn btn--sm" type="button" data-admin-refresh>Refresh</button>
+    <button class="btn btn-line btn--sm" type="button" data-admin-signout>Sign out</button>
+    <label class="choice adm-toggle">
+      <input type="checkbox" data-admin-auto>
+      Auto-create tickets
+    </label>
+  </div>
+
+  <div class="adm-empty" data-admin-empty hidden>No requests yet.</div>
+  <div class="admin-list" data-admin-list></div>
+</div>

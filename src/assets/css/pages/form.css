@@ -1,0 +1,50 @@
+/* Request form page: layout around the shared main.css form classes. */
+[hidden] { display: none !important; }
+
+.req-sec { padding-top: 0; }
+.req { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); gap: clamp(32px, 5vw, 72px); align-items: start; }
+@media (max-width: 900px) { .req { grid-template-columns: minmax(0, 1fr); } }
+
+.form legend { float: left; width: 100%; padding-top: 20px; border-top: 2px solid var(--ink); }
+.form legend + * { clear: both; }
+.form fieldset > .small { margin: -6px 0 20px; }
+.field .hint.req-hint-after { margin: 6px 0 0; }
+.field .hint.req-hint-after:empty { display: none; }
+
+/* Radio and checkbox rows: .field label would otherwise make them block */
+.field .choice { display: flex; align-items: flex-start; gap: 10px; margin: 0; font-weight: 500; color: var(--text); font-size: 1rem; }
+.field .choices-row .choice { align-items: center; font-weight: 600; color: var(--ink); }
+.choices-row.req-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.req-mail { border-left: 3px solid var(--mat); padding: 4px 0 4px 20px; margin: 8px 0 18px; }
+.req-mail .note { background: none; border: 0; padding: 0; margin-bottom: 16px; color: var(--muted); font-size: .9375rem; }
+
+/* Honeypot and file input */
+.hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.file-input { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+.field .file-btn { display: inline-flex; margin: 4px 0 0; color: var(--ink); }
+.field .file-btn:hover { color: var(--paper); }
+.file-input:focus-visible + .file-btn { outline: 3px solid var(--mat); outline-offset: 2px; }
+
+.alert ul { margin: 8px 0 0; padding-left: 1.2em; }
+.alert p:last-child { margin-bottom: 0; }
+.alert:focus { outline: none; }
+
+.req-submit { display: grid; justify-items: start; gap: 14px; padding-top: 24px; border-top: 2px solid var(--ink); }
+.req-submit .small { margin: 0; }
+.turnstile-widget:empty { display: none; }
+
+.success h2 { font-size: clamp(2rem, 3.6vw, 2.75rem); }
+.success:focus { outline: none; }
+.req-ref { font-size: 1.125rem; }
+
+/* Aside */
+.req-aside { display: grid; gap: 36px; position: sticky; top: 96px; }
+@media (max-width: 900px) { .req-aside { position: static; } }
+.req-aside h2 { font-size: 1.75rem; }
+.req-aside .callout h3 { font-size: 1.75rem; }
+.req-aside .callout p:last-child, .req-aside .small { margin-bottom: 0; }
+.req-steps { list-style: none; padding: 0; margin: 0; counter-reset: s; }
+.req-steps li { counter-increment: s; display: grid; grid-template-columns: 2rem minmax(0, 1fr); padding: 10px 0; border-bottom: 1px solid var(--line); font-size: .9375rem; }
+.req-steps li::before { content: counter(s); font: 700 1.375rem/1.1 var(--display); color: var(--mat-2); }
+.req-aside .list li { font-size: .9375rem; }

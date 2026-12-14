@@ -1,0 +1,319 @@
+---js
+{
+  layout: "base.njk",
+  permalink: "/request.html",
+  title: "Start a repair | Free diagnosis | FastFixIt Electronics",
+  ogTitle: "Start a repair | FastFixIt Electronics",
+  description: "Send a repair request for a console, controller, handheld or computer. Free diagnosis, drop-off in Kinston or mail-in, and a 90-day warranty on my workmanship.",
+  scripts: ["data.js", "form.js"],
+  styles: ["pages/form.css"],
+  schema: [
+    { "@type": "BreadcrumbList", itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://fastfixitelectronics.com/" },
+      { "@type": "ListItem", position: 2, name: "Start a repair", item: "https://fastfixitelectronics.com/request.html" }
+    ] }
+  ]
+}
+---
+<div class="page-head">
+<div class="wrap">
+  <p class="crumbs"><a href="./">Home</a> / Start a repair</p>
+  <h1>Start a repair</h1>
+  <p class="lede">Tell me what the device is doing. Diagnosis is free, and nothing happens until you approve a written quote. I reply within one business day.</p>
+</div>
+</div>
+
+<section class="sec req-sec" id="request-form" aria-label="Repair request form">
+  <div class="wrap req">
+    <div class="req-main">
+      <div class="note" data-prefill-note hidden>
+        From the estimate: <span data-prefill-text></span> Add anything you know below.
+      </div>
+
+      <noscript>
+        <style>#repair-form { display: none; }</style>
+        <div class="alert">
+          <p>This form needs JavaScript.</p>
+          <p>Email <a href="mailto:{{ site.email }}">{{ site.email }}</a> or call or text <a href="tel:{{ site.phone | tel }}">{{ site.phone }}</a> with the device, the fault and your contact details.</p>
+        </div>
+      </noscript>
+
+      <form id="repair-form" class="form" method="post" novalidate>
+        <input class="hp" id="website" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input id="startedAt" name="startedAt" type="hidden" value="">
+        <input id="estimate" name="estimate" type="hidden" value="">
+
+        <div class="alert" data-form-alert hidden role="alert" tabindex="-1">
+          <p data-alert-text>Please check the highlighted fields.</p>
+          <ul data-error-list></ul>
+        </div>
+
+        <fieldset>
+          <legend>The device</legend>
+          <p class="small">The model number helps most. It's on the label on the bottom or back.</p>
+
+          <div class="row2">
+            <div class="field" data-field="deviceType">
+              <label for="deviceType">Device type</label>
+              <select id="deviceType" name="deviceType" required>
+                <option value="">Choose one</option>
+                <option value="console">Game console</option>
+                <option value="controller">Controller</option>
+                <option value="handheld">Handheld</option>
+                <option value="computer">Laptop or desktop</option>
+                <option value="other">Something else</option>
+              </select>
+              <p class="field-error error" id="deviceType-error" hidden></p>
+            </div>
+
+            <div class="field" data-field="model">
+              <label for="model">Make and model <span class="muted">(if you know it)</span></label>
+              <input id="model" name="model" type="text" autocomplete="off" placeholder="e.g. PS5 Slim, CFI-2015" aria-describedby="model-hint">
+              <p class="hint req-hint-after" id="model-hint">Found on the label on the bottom or back.</p>
+            </div>
+          </div>
+
+          <div class="field" data-field="serial">
+            <label for="serial">Serial number <span class="muted">(optional)</span></label>
+            <input id="serial" name="serial" type="text" autocomplete="off">
+          </div>
+
+          <div class="field">
+            <span class="label" id="handoff-label">Drop-off or mail-in?</span>
+            <div class="choices-row" role="radiogroup" aria-labelledby="handoff-label">
+              <label class="choice" for="handoff-drop"><input type="radio" id="handoff-drop" name="handoff" value="Drop off" checked> Drop off</label>
+              <label class="choice" for="handoff-mail"><input type="radio" id="handoff-mail" name="handoff" value="Mail it in"> Mail it in</label>
+            </div>
+            <p class="hint req-hint-after">Drop-off is by appointment in {{ site.city }}. Mail-in works from anywhere in the US.</p>
+          </div>
+
+          <div class="req-mail" data-mailin-fields hidden>
+            <p class="note">I'll reply with the shipping address, packing notes and your reference. Don't ship until you have them.</p>
+
+            <div class="field" data-field="returnStreet">
+              <label for="returnStreet">Return street address</label>
+              <input id="returnStreet" name="returnStreet" type="text" autocomplete="street-address">
+              <p class="field-error error" id="returnStreet-error" hidden></p>
+            </div>
+
+            <div class="row3">
+              <div class="field" data-field="returnCity">
+                <label for="returnCity">City</label>
+                <input id="returnCity" name="returnCity" type="text" autocomplete="address-level2">
+                <p class="field-error error" id="returnCity-error" hidden></p>
+              </div>
+              <div class="field" data-field="returnState">
+                <label for="returnState">State</label>
+                <input id="returnState" name="returnState" type="text" autocomplete="address-level1" maxlength="2" placeholder="NC">
+                <p class="field-error error" id="returnState-error" hidden></p>
+              </div>
+              <div class="field" data-field="returnZip">
+                <label for="returnZip">ZIP code</label>
+                <input id="returnZip" name="returnZip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="10" placeholder="28501">
+                <p class="field-error error" id="returnZip-error" hidden></p>
+              </div>
+            </div>
+
+            <div class="row2">
+              <div class="field">
+                <label for="shippingCarrier">Carrier <span class="muted">(optional)</span></label>
+                <select id="shippingCarrier" name="shippingCarrier">
+                  <option value="">Not shipped yet</option>
+                  <option value="USPS">USPS</option>
+                  <option value="UPS">UPS</option>
+                  <option value="FedEx">FedEx</option>
+                  <option value="DHL">DHL</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="trackingNumber">Tracking number <span class="muted">(optional)</span></label>
+                <input id="trackingNumber" name="trackingNumber" type="text" autocomplete="off" aria-describedby="trackingNumber-hint">
+                <p class="hint req-hint-after" id="trackingNumber-hint">You can send this after you ship.</p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="accessories">What's coming with it? <span class="muted">(optional)</span></label>
+              <input id="accessories" name="accessories" type="text" placeholder="Charger, cable, controller, SD card">
+            </div>
+
+            <div class="field" data-field="packingAck">
+              <label class="choice" for="packingAck"><input id="packingAck" name="packingAck" type="checkbox"> <span>I'll pack it securely and put the reference inside the box.</span></label>
+              <p class="field-error error" id="packingAck-error" hidden></p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>The fault</legend>
+          <p class="small">Describe what it does, not which part you think it is. The symptom is what helps.</p>
+
+          <div class="field" data-field="faultCategory">
+            <label for="faultCategory">What is it doing?</label>
+            <select id="faultCategory" name="faultCategory" required>
+              <option value="">Choose one</option>
+              <option value="power">Won't power on / no power</option>
+              <option value="video">No picture or video</option>
+              <option value="audio">No sound or audio fault</option>
+              <option value="thermal">Overheating or shutting down</option>
+              <option value="battery">Charging or battery</option>
+              <option value="controls">Buttons, sticks or triggers</option>
+              <option value="screen">Screen or glass damage</option>
+              <option value="liquid">Liquid damage</option>
+              <option value="media">Disc or media drive</option>
+              <option value="pairing">Connection or pairing</option>
+              <option value="port">Damaged port or connector</option>
+              <option value="other">Something else</option>
+            </select>
+            <p class="field-error error" id="faultCategory-error" hidden></p>
+          </div>
+
+          <div class="field" data-field="faultDetails">
+            <label for="faultDetails">Details</label>
+            <span class="hint" id="faultDetails-hint">A sentence is enough: what it does, when it started, anything you've tried.</span>
+            <textarea id="faultDetails" name="faultDetails" required placeholder="If it makes a noise or shows an error code, describe it." aria-describedby="faultDetails-hint"></textarea>
+            <p class="field-error error" id="faultDetails-error" hidden></p>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label for="previousWork">Has it been worked on before?</label>
+              <select id="previousWork" name="previousWork">
+                <option value="">Choose one</option>
+                <option value="no">No</option>
+                <option value="self">Yes, by me</option>
+                <option value="shop">Yes, by another shop</option>
+                <option value="unsure">Not sure</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="liquid">Has it had contact with liquid?</label>
+              <select id="liquid" name="liquid">
+                <option value="">Choose one</option>
+                <option value="no">No</option>
+                <option value="yes">Yes</option>
+                <option value="unsure">Not sure</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field" data-field="photos" data-photo-field>
+            <span class="label" id="photos-label">Photos <span class="muted">(optional, up to 3)</span></span>
+            <span class="hint" id="photos-hint">A clear photo of the port, screen or label helps. They're resized before sending.</span>
+            <input class="file-input" id="photos" name="photos" type="file" accept="image/*" multiple aria-describedby="photos-hint" aria-labelledby="photos-label">
+            <label class="file-btn btn btn-line btn-sm" for="photos">Add photos</label>
+            <p class="field-error error" id="photos-error" hidden></p>
+            <p class="hint req-hint-after" data-photo-status aria-live="polite"></p>
+            <ul class="photo-list" data-photo-list></ul>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>You</legend>
+          <p class="small">I use these details to reply and to keep a record of the repair. Nothing else.</p>
+
+          <div class="row2">
+            <div class="field" data-field="name">
+              <label for="name">Your name</label>
+              <input id="name" name="name" type="text" autocomplete="name" required>
+              <p class="field-error error" id="name-error" hidden></p>
+            </div>
+
+            <div class="field" data-field="email">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" required>
+              <p class="field-error error" id="email-error" hidden></p>
+            </div>
+          </div>
+
+          <div class="row2">
+            <div class="field" data-field="phone">
+              <label for="phone">Phone <span class="muted">(optional)</span></label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel">
+              <p class="field-error error" id="phone-error" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="source">How did you hear about me? <span class="muted">(optional)</span></label>
+              <select id="source" name="source">
+                <option value="">Choose one</option>
+                <option value="Google search">Google search</option>
+                <option value="Google Maps">Google Maps or reviews</option>
+                <option value="Facebook">Facebook or Instagram</option>
+                <option value="Nextdoor">Nextdoor</option>
+                <option value="Friend or family">Friend or family</option>
+                <option value="Local store">Local store or event</option>
+                <option value="Repeat customer">I've used you before</option>
+                <option value="Mail-in">Mail-in or out of town</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="label" id="contact-label">Preferred contact</span>
+            <div class="choices-row req-3" role="radiogroup" aria-labelledby="contact-label">
+              <label class="choice" for="contact-email"><input type="radio" id="contact-email" name="contactMethod" value="Email" checked> Email</label>
+              <label class="choice" for="contact-text"><input type="radio" id="contact-text" name="contactMethod" value="Text"> Text</label>
+              <label class="choice" for="contact-call"><input type="radio" id="contact-call" name="contactMethod" value="Call"> Call</label>
+            </div>
+          </div>
+
+          <div class="field" data-field="consent">
+            <label class="choice" for="consent"><input id="consent" name="consent" type="checkbox" required> <span>I agree to be contacted about this request. See the <a href="privacy.html">privacy note</a>.</span></label>
+            <p class="field-error error" id="consent-error" hidden></p>
+          </div>
+        </fieldset>
+
+        <div class="req-submit">
+          <div class="turnstile-widget" id="turnstile-widget" aria-label="Spam verification"></div>
+          <button class="btn" type="submit">Send repair request</button>
+          <p class="small">Your details are only used for this repair. No marketing.</p>
+        </div>
+      </form>
+
+      <div class="success" data-success hidden role="status" tabindex="-1">
+        <h2>Request received</h2>
+        <p class="req-ref">Reference <strong data-success-ref>—</strong></p>
+        <p>I'll reply to <strong data-success-email>—</strong> within one business day. If you have more photos, reply to the confirmation email and attach them.</p>
+        <div data-success-mailin hidden>
+          <p>The shipping address and packing notes come in that reply. Don't ship until you have your reference and the address.</p>
+        </div>
+        <p>Device: <span data-success-device>—</span></p>
+        <a class="btn" href="./">Back to the home page</a>
+      </div>
+    </div>
+
+    <aside class="req-aside">
+      <div>
+        <h2>What happens next</h2>
+        <ol class="req-steps">
+          <li>I read the request and reply within one business day.</li>
+          <li>Free diagnosis on the bench, usually {{ site.times.diagnosis }}.</li>
+          <li>You get a written quote. Nothing happens until you approve it.</li>
+          <li>The repair, usually {{ site.times.repair }}, then a long run with a real game or workload, where the device allows.</li>
+          <li>Collect it in {{ site.city }}, or I ship it back with tracking.</li>
+        </ol>
+      </div>
+
+      <div class="callout">
+        <h3>Free diagnosis</h3>
+        <p>No bench fee. If I can't find the fault, you get a written explanation and the device back. Repairs carry {{ site.times.warrantyDays }} days on my workmanship, in writing.</p>
+      </div>
+
+      <div>
+        <h2>Before you send it</h2>
+        <ul class="list">
+          <li>Back up anything you can't lose, if it still powers on.</li>
+          <li>Find the model number on the label.</li>
+          <li>Don't ship a swollen or damaged battery without talking to me first.</li>
+          <li>Mail-in? Wait for my reply with the address before you box it.</li>
+        </ul>
+      </div>
+
+      <p class="small">Rather talk? Call or text <a href="tel:{{ site.phone | tel }}">{{ site.phone }}</a>, or email <a href="mailto:{{ site.email }}">{{ site.email }}</a>. {{ site.hours }}.</p>
+    </aside>
+  </div>
+</section>

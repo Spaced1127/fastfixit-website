@@ -1,0 +1,43 @@
+/* Request inbox (admin.html). Classes prefixed admin- are created by admin.js. */
+[hidden] { display: none !important; }
+.adm { max-width: 960px; padding-top: 20px; padding-bottom: 64px; }
+.adm-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 20px; border-bottom: 1px solid var(--line); margin-bottom: 36px; }
+.adm-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+.adm-brand img { border-radius: 50%; }
+.adm-head h1 { font-size: clamp(2.4rem, 5vw, 3.5rem); }
+.adm-head { margin-bottom: 28px; }
+.adm-token { max-width: 32rem; padding: 24px; border: 1px solid var(--line); border-radius: var(--r); background: var(--wash); }
+.adm-token .field { margin-bottom: 16px; }
+.adm-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-bottom: 24px; }
+.adm-toggle { font-weight: 600; color: var(--ink); }
+.adm-empty { padding: 40px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: var(--r); }
+code { font-size: .875em; background: var(--wash); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+
+.btn--sm { min-height: 40px; padding: 8px 16px; font-size: .9375rem; }
+
+.admin-list { display: grid; gap: 20px; }
+.admin-request { border: 1px solid var(--line); border-radius: var(--r); background: var(--paper); overflow: hidden; }
+.admin-request__head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 16px; padding: 16px 20px; background: var(--wash); border-bottom: 1px solid var(--line); }
+.admin-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.admin-ref { font: 700 1.125rem/1 var(--display); color: var(--mat-2); letter-spacing: .02em; }
+.admin-request__title { font-weight: 650; color: var(--ink); }
+.admin-request__date { color: var(--muted); font-size: .875rem; }
+.admin-mailin, .admin-status-badge { font-size: .8125rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); }
+.admin-mailin { border-color: var(--mat); color: var(--mat-2); }
+.admin-status-badge[data-status="new"] { background: var(--mat); border-color: var(--mat); color: #fff; }
+.admin-status-badge[data-status="ready"], .admin-status-badge[data-status="shipped"], .admin-status-badge[data-status="closed"] { border-color: var(--pass); color: var(--pass); }
+.admin-status-badge[data-status="canceled"] { color: var(--muted); }
+.admin-request__body { padding: 20px; }
+.admin-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 14px 24px; margin: 0 0 20px; }
+.admin-field dt { font-size: .8125rem; color: var(--muted); }
+.admin-field dd { margin: 0; color: var(--ink); overflow-wrap: anywhere; }
+.admin-field--wide { grid-column: 1 / -1; }
+.admin-details { white-space: pre-wrap; }
+.admin-status-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; padding-top: 16px; border-top: 1px solid var(--line); }
+.admin-status-row .field { margin: 0; flex: 1 1 220px; max-width: 320px; }
+.admin-tracker { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); display: grid; gap: 10px; }
+.admin-tracker__row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.admin-tracker__label { font-size: .8125rem; color: var(--muted); min-width: 5.5em; }
+.admin-tracker__ticket { font-weight: 650; }
+.admin-tracker__status, .admin-tracker__note { font-size: .875rem; color: var(--muted); overflow-wrap: anywhere; }
+.admin-tracker__error { color: var(--bad); font-size: .875rem; margin: 0; }

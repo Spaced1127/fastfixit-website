@@ -1,0 +1,56 @@
+---js
+{
+  layout: "base.njk",
+  permalink: "/review.html",
+  title: "Review cards | FastFixIt Electronics",
+  description: "Printable review cards.",
+  noindex: true,
+  bare: true,
+  scripts: ["vendor/qrcode.js", "review.js"],
+  styles: ["pages/review.css"]
+}
+---
+<div class="wrap rv">
+  <header class="rv-top">
+    <a class="rv-brand" href="./" aria-label="{{ site.name }} home">
+      <img src="assets/brand/badge-96.png" width="40" height="40" alt="">
+      <span><strong>FastFixIt</strong> <span class="muted">Review cards</span></span>
+    </a>
+    <a class="btn btn-line btn-sm" href="./">Public site</a>
+  </header>
+
+  <div class="rv-head">
+    <div>
+      <h1>Review cards</h1>
+      <p class="muted">Print these on card stock and put one in every return bag. The QR code opens the Google review page set as <code>reviewUrl</code> in <code>src/_data/site.json</code>.</p>
+    </div>
+    <div class="actions" data-review-actions hidden>
+      <button class="btn" type="button" data-review-print>Print cards</button>
+      <a data-review-link href="#" target="_blank" rel="noopener">Open review link</a>
+    </div>
+  </div>
+
+  <p class="note" data-review-setup hidden>
+    The review link isn't set yet. Copy the Google Business Profile review link into <code>reviewUrl</code> in <code>src/_data/site.json</code> and rebuild. This page will then generate the QR code.
+  </p>
+
+  <div class="review-stage">
+    <div class="review-card" id="review-card">
+      <div class="review-card__top">
+        <img src="assets/brand/badge-96.png" width="28" height="28" alt="">
+        <div>
+          <p class="review-card__name">{{ site.name }}</p>
+          <p class="review-card__tag">Free diagnosis · {{ site.times.warrantyDays }}-day warranty</p>
+        </div>
+      </div>
+      <div class="review-card__body">
+        <div class="review-card__copy">
+          <h2>Happy with the repair?</h2>
+          <p>Scan to leave a Google review. It helps a one-bench shop get found.</p>
+        </div>
+        <div class="review-card__qr" id="review-qr"></div>
+      </div>
+      <p class="review-card__foot">{{ site.city }}, {{ site.region }} · {{ site.phone }} · fastfixitelectronics.com</p>
+    </div>
+  </div>
+</div>

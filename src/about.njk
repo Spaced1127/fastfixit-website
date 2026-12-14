@@ -1,0 +1,126 @@
+---js
+{
+  layout: "base.njk",
+  permalink: "/about.html",
+  title: "About the bench | FastFixIt Electronics",
+  ogTitle: "About the bench: one technician, no storefront",
+  nav: "about",
+  eleventyComputed: {
+    description: (data) => `One-bench electronics repair in ${data.site.city}, ${data.site.region}. Board-level work, free diagnosis, a written quote first and a ${data.site.times.warrantyDays}-day warranty on my workmanship.`,
+    schema: (data) => [{
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: data.site.url + "/" },
+        { "@type": "ListItem", position: 2, name: "About", item: data.site.url + "/about.html" }
+      ]
+    }]
+  }
+}
+---
+<section class="page-head">
+  <div class="wrap split">
+    <div>
+      <p class="crumbs"><a href="./">Home</a> / About</p>
+      <h1>One bench. No storefront.</h1>
+      <p class="lede">FastFixIt is a one-person repair bench in {{ site.city }}, {{ site.region }}. I fix the failed part instead of replacing the board, and with no rent or counter staff to cover, the price stays lower.</p>
+    </div>
+    <figure class="photo">
+      {% pic "bench-wide", "A console motherboard on the repair bench, with tweezers and tools nearby.", "(max-width: 860px) 100vw, 50vw", "eager" %}
+      <figcaption>The bench, mid-repair. Small screws and smaller parts don't survive a messy one.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec" id="story">
+  <div class="wrap split">
+    <div class="prose">
+      <h2 style="margin-top:0">A note from the bench</h2>
+      <p>I run the bench. Most repairs start with one question: is it the part everyone replaces, or the thing feeding it? I test the path before I quote.</p>
+      <p>A console with no picture isn't always a bad HDMI port. A controller with drift isn't always a bad stick. Measuring takes longer than swapping assemblies. It usually costs you less, and it's how I know the fault is actually gone.</p>
+      <p>There's no storefront, showroom or counter staff in the price. That's why an HDMI port starts at ${{ site.prices.hdmi }} plus parts, where shops nearby quote {{ site.prices.storefrontHdmi }}. The work still gets a microscope, hot-air rework, a full test and a {{ site.times.warrantyDays }}-day warranty.</p>
+      <p>I work on the things people keep: a launch PS5, a Game Boy that belonged to someone's brother, a laptop with every photo on it. The data on a device is yours, not mine.</p>
+      <p>If I can't fix it, you get a straight answer and the device back. If I can, you get a written quote before I start. No approval, no work.</p>
+      <p>I'm the one who answers the email, too.</p>
+      <p><strong>— {{ site.owner }}, FastFixIt</strong></p>
+    </div>
+    <div>
+      <dl class="contact-list">
+        <div><dt>Location</dt><dd>{{ site.city }}, {{ site.region }}</dd></div>
+        <div><dt>Diagnosis</dt><dd>Free, usually {{ site.times.diagnosis }}</dd></div>
+        <div><dt>Typical repair</dt><dd>{{ site.times.repair }} after you approve the quote</dd></div>
+        <div><dt>Warranty</dt><dd>{{ site.times.warrantyDays }} days on my workmanship</dd></div>
+        <div><dt>Drop-off</dt><dd>By appointment in {{ site.city }}, or <a href="mail-in.html">mail-in</a></dd></div>
+      </dl>
+      <figure class="photo" style="margin-top:32px">
+        {% pic "bench-test", "A damaged HDMI port on a console board, with bent pins and a deformed shell.", "(max-width: 860px) 100vw, 45vw" %}
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec wash" id="standards">
+  <div class="wrap">
+    <div class="head">
+      <h2>How I work</h2>
+      <p class="lede">Three rules I don't skip. They can make the schedule longer than a board swap, and they usually make the invoice smaller.</p>
+    </div>
+    <div class="cols">
+      <div class="svc">
+        <h3>Measure first</h3>
+        <p>I check the power rails with a meter, a bench supply and a thermal camera before I reach for parts. Measuring tells me what's actually wrong before you spend anything.</p>
+      </div>
+      <div class="svc">
+        <h3>Quote first</h3>
+        <p>You get the likely cause, the part price and the labor in writing. I don't order a part until you approve it.</p>
+      </div>
+      <div class="svc">
+        <h3>Test last</h3>
+        <p>Power, video, audio, inputs, wireless and heat. Then a long run with a real game or workload, where the device allows. If it fails, it stays on the bench.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="equipment">
+  <div class="wrap">
+    <div class="split">
+      <div class="head">
+        <h2>What's on the bench</h2>
+        <p class="lede">The gear that lets me fix the port instead of replacing the board.</p>
+      </div>
+      <ul class="list">
+        <li>Stereo microscope</li>
+        <li>Hot-air rework station</li>
+        <li>Temperature-controlled soldering</li>
+        <li>Bench power supply</li>
+        <li>Thermal camera</li>
+        <li>Ultrasonic cleaner</li>
+        <li>Programmers and test fixtures</li>
+        <li>ESD-safe bench</li>
+      </ul>
+    </div>
+    <div class="strip" style="margin-top:clamp(32px, 5vw, 56px)">
+      <figure>{% pic "bench-hdmi", "An HDMI port on a game console board.", "(max-width: 860px) 80vw, 400px" %}<figcaption>HDMI ports</figcaption></figure>
+      <figure>{% pic "bench-stick", "The charge port board inside a Nintendo Switch.", "(max-width: 860px) 80vw, 400px" %}<figcaption>Charge ports</figcaption></figure>
+      <figure>{% pic "bench-solder", "An HDMI port close up on a console board.", "(max-width: 860px) 80vw, 400px" %}<figcaption>Microsoldering</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec wash" id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2>Bring it to the bench</h2>
+      <p class="lede">Tell me what it's doing. I'll tell you what it needs, what it costs and whether it's worth doing.</p>
+      <p class="small" style="margin:0">Call or text</p>
+      <a class="big-phone" href="tel:{{ site.phone | tel }}">{{ site.phone }}</a>
+      <div class="actions"><a class="btn" href="request.html">Start a repair</a></div>
+    </div>
+    <dl class="contact-list">
+      <div><dt>Email</dt><dd><a href="mailto:{{ site.email }}">{{ site.email }}</a></dd></div>
+      <div><dt>Drop-off</dt><dd>{{ site.city }}, {{ site.region }}, by appointment</dd></div>
+      <div><dt>Hours</dt><dd>{{ site.hours }}</dd></div>
+      <div><dt>Mail-in</dt><dd><a href="mail-in.html">Anywhere in the US</a></dd></div>
+    </dl>
+  </div>
+</section>

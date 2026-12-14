@@ -1,5 +1,5 @@
-﻿.taste-skill/
 node_modules/
+_site/
 worker/node_modules/
 .wrangler/
 worker/.wrangler/
@@ -7,8 +7,8 @@ worker/.dev.vars
 .admin-token.txt
 .tracker-token.txt
 .tracker-admin.txt
-assets/img/_source/
 photos/
+src/assets/img/_source/
 .DS_Store
 Thumbs.db
 *.log

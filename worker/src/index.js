@@ -131,6 +131,13 @@ export default {
       return json({ ok: true, reference: makeReference() }, 200, cors);
     }
 
+    // Limit how often one visitor can submit, so the form can't be used to
+    // flood the inbox or send junk auto-replies. Needs the D1 database.
+    const limited = await rateLimited(env, request.headers.get("CF-Connecting-IP") || "", clean(body.email).toLowerCase());
+    if (limited) {
+      return json({ ok: false, error: "Too many requests from this connection. Please wait an hour, or call or text the shop." }, 429, cors);
+    }
+
     if (env.TURNSTILE_SECRET) {
       const token = clean(body.turnstileToken);
       if (!token) {
@@ -487,11 +494,48 @@ function requireAdmin(request, env) {
   return { ok: true };
 }
 
+// At most RATE_PER_IP submissions per connection and RATE_PER_EMAIL per
+// email address in any rolling hour. Fails open if D1 is unavailable, so a
+// database problem never blocks real customers.
+const RATE_PER_IP = 5;
+const RATE_PER_EMAIL = 3;
+async function rateLimited(env, ip, email) {
+  if (!env.DB) return false;
+  try {
+    const since = new Date(Date.now() - 3600 * 1000).toISOString();
+    const ipKey = ip ? "ip:" + (await sha256(ip)).slice(0, 32) : "";
+    const emailKey = email ? "em:" + (await sha256(email)).slice(0, 32) : "";
+    const keys = [ipKey, emailKey].filter(Boolean);
+    if (!keys.length) return false;
+    await env.DB.prepare("DELETE FROM intake_hits WHERE at < ?").bind(since).run();
+    for (const key of keys) {
+      const row = await env.DB.prepare("SELECT COUNT(*) AS n FROM intake_hits WHERE k = ? AND at >= ?").bind(key, since).first();
+      const max = key.startsWith("ip:") ? RATE_PER_IP : RATE_PER_EMAIL;
+      if (row && row.n >= max) return true;
+    }
+    const now = new Date().toISOString();
+    await env.DB.batch(keys.map((k) => env.DB.prepare("INSERT INTO intake_hits (k, at) VALUES (?, ?)").bind(k, now)));
+    return false;
+  } catch (error) {
+    console.error("rate limit check failed", error && error.message);
+    return false;
+  }
+}
+
+async function sha256(text) {
+  const data = new TextEncoder().encode(text);
+  const hash = await crypto.subtle.digest("SHA-256", data);
+  return [...new Uint8Array(hash)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
 function constantTimeEqual(a, b) {
-  if (typeof a !== "string" || typeof b !== "string" || a.length !== b.length) return false;
-  let result = 0;
-  for (let i = 0; i < a.length; i += 1) {
-    result |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  if (typeof a !== "string" || typeof b !== "string") return false;
+  // Compare every character of the longer string so the time taken
+  // doesn't reveal how long the real token is.
+  const len = Math.max(a.length, b.length);
+  let result = a.length ^ b.length;
+  for (let i = 0; i < len; i += 1) {
+    result |= (a.charCodeAt(i) | 0) ^ (b.charCodeAt(i) | 0);
   }
   return result === 0;
 }

@@ -1,0 +1,164 @@
+---js
+{
+  layout: "base.njk",
+  permalink: "/greenville-console-repair.html",
+  eleventyComputed: {
+    title: (data) => `Console & HDMI Repair, Greenville NC, from $${data.site.prices.hdmi} | FastFixIt`,
+    ogTitle: "Console and HDMI repair for Greenville, NC",
+    description: (data) => `From $${data.site.prices.hdmi} + parts for Greenville, NC and ECU: PS5, Xbox and Switch HDMI, drift and power repair. Drop-off by appointment or mail-in.`,
+    faq: (data) => [
+      { q: "Do I have to drive to Kinston?", a: "No. Greenville drop-off is by appointment on scheduled trips, and mail-in is available. Send a request and I'll confirm the next date or the shipping address." },
+      { q: "How much does console repair cost in Greenville?", a: `HDMI port replacement starts at $${data.site.prices.hdmi} plus the port, stick drift at $${data.site.prices.drift} and won't power on at $${data.site.prices.noPower}, all plus parts. Diagnosis is free, and you get a written quote before any work starts.` },
+      { q: "How long does it take?", a: "Most HDMI jobs are done 2–4 business days after you approve the quote. Greenville returns go back on the next trip, or I ship it back with tracking and confirm the cost first." },
+      { q: "Can you meet on campus?", a: "I meet at a public location in the Greenville area by appointment. Bring the device in a bag, with a note of your name and phone number inside. FastFixIt isn't affiliated with or endorsed by ECU." },
+      { q: "What if it's only the cable or the TV?", a: "I test the cable and the display first. If the console is fine, you pay nothing and I'll tell you what I found." },
+      { q: "Is the repair covered by a warranty?", a: `Yes. ${data.site.times.warrantyDays} days on my workmanship, in writing. If the repair fails in that time, I fix it. New damage after the repair, like drops or liquid, isn't covered.` }
+    ],
+    schema: (data) => {
+      const url = data.site.url;
+      const page = url + "/greenville-console-repair.html";
+      const list = (v) => (Array.isArray(v) ? v : []);
+      const strip = (h) => String(h).replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+      const offer = (name, min) => ({ "@type": "Offer", name, priceCurrency: "USD", priceSpecification: { "@type": "PriceSpecification", priceCurrency: "USD", minPrice: min } });
+      return [
+        {
+          "@type": "Service",
+          "@id": page + "#service",
+          name: "Console and HDMI repair for Greenville, NC",
+          serviceType: "Game console repair",
+          description: "Board-level console and controller repair for Greenville, NC, with drop-off by appointment on scheduled trips or mail-in. Starting labor prices, plus parts and tax.",
+          provider: { "@id": url + "/#business" },
+          areaServed: [{ "@type": "City", name: "Greenville", containedInPlace: { "@type": "State", name: "North Carolina" } }],
+          offers: [
+            offer("HDMI port replacement", data.site.prices.hdmi),
+            offer("Stick drift repair", data.site.prices.drift),
+            offer("Won't power on repair", data.site.prices.noPower)
+          ]
+        },
+        { "@type": "FAQPage", mainEntity: list(data.faq).map((f) => ({ "@type": "Question", name: strip(f.q), acceptedAnswer: { "@type": "Answer", text: strip(f.a) } })) },
+        { "@type": "BreadcrumbList", itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: url + "/" },
+          { "@type": "ListItem", position: 2, name: "Services & prices", item: url + "/services.html" },
+          { "@type": "ListItem", position: 3, name: "Greenville console repair", item: page }
+        ] }
+      ];
+    }
+  }
+}
+---
+<section class="page-head">
+  <div class="wrap">
+    <p class="crumbs"><a href="./">Home</a> / <a href="services.html">Services &amp; prices</a> / Greenville</p>
+    <h1>Console and HDMI repair for Greenville</h1>
+    <p class="lede">Board-level repair from my {{ site.city }} bench, with Greenville drop-off by appointment on scheduled trips. Or mail it in. HDMI ports from ${{ site.prices.hdmi }} + parts, diagnosis free.</p>
+    <div class="actions">
+      <a class="btn" href="request.html?device=console&amp;utm_source=greenville&amp;utm_medium=local-page&amp;utm_campaign=console-repair">Start a Greenville repair</a>
+      <a class="btn btn-line" href="mail-in.html">How mail-in works</a>
+    </div>
+    <figure class="photo" style="margin-top:clamp(32px, 5vw, 56px)">
+      {% pic "ecu-campus", "The Joyner Library clock tower and plaza at East Carolina University.", "(max-width: 1240px) 100vw, 1160px", "eager" %}
+      <figcaption class="small">Joyner Library clock tower, East Carolina University. Photo: <a href="https://commons.wikimedia.org/wiki/File:Joyner-Library-Clock-Tower.jpg">Ecu2020</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via Wikimedia Commons; cropped and resized. FastFixIt Electronics is not affiliated with or endorsed by East Carolina University.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec" id="symptoms">
+  <div class="wrap split">
+    <div>
+      <h2>What I fix for Greenville</h2>
+      <p>A console on a dorm desk or apartment floor collects dust and heat. The HDMI port takes the cable weight, controller sticks wear, and a spilled drink finds the vents. I test the whole path before quoting a part.</p>
+      <ul class="list">
+        <li>No picture, or a loose or pushed-in HDMI port</li>
+        <li>Stick drift on Joy-Con, DualSense and Xbox controllers</li>
+        <li>Won't power on or won't boot</li>
+        <li>Overheating, loud fans and liquid damage</li>
+        <li>Disc drives, charge ports and batteries</li>
+        <li>PS5, Xbox Series X|S, Switch, PS4 and Xbox One</li>
+      </ul>
+    </div>
+    <figure class="photo">
+      {% pic "bench-hdmi", "An HDMI port on a game console board at the repair bench.", "(max-width: 860px) 100vw, 560px" %}
+    </figure>
+  </div>
+</section>
+
+<section class="sec wash" id="price">
+  <div class="wrap">
+    <div class="head">
+      <h2>What it costs</h2>
+      <p class="lede">The common jobs have a published starting price. Parts and tax are extra, and everything is on the written quote before work starts.</p>
+    </div>
+    <div class="scroll">
+      <table class="rates">
+        <thead>
+          <tr><th scope="col">Job</th><th scope="col">What's included</th><th scope="col">From</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">HDMI port replacement</th><td>Old port removed, new port fitted, every output tested</td><td><span class="amt">${{ site.prices.hdmi }}</span><br><span class="small">+ parts</span></td></tr>
+          <tr><th scope="row">Stick drift</th><td>Module replaced, stick recalibrated, buttons tested</td><td><span class="amt">${{ site.prices.drift }}</span><br><span class="small">+ parts</span></td></tr>
+          <tr><th scope="row">Won't power on</th><td>Power fault traced and repaired, then a long test run</td><td><span class="amt">${{ site.prices.noPower }}</span><br><span class="small">+ parts</span></td></tr>
+          <tr><th scope="row">Everything else</th><td>Quoted after a free diagnosis</td><td>Quoted</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:16px 0 0">Shops nearby quote {{ site.prices.storefrontHdmi }} for an HDMI port. Every repair has a {{ site.times.warrantyDays }}-day warranty on my workmanship.</p>
+  </div>
+</section>
+
+<section class="sec" id="process">
+  <div class="wrap">
+    <div class="head">
+      <h2>How a Greenville drop-off works</h2>
+      <p class="lede">There's no storefront in Greenville. I schedule trips when there's enough work, so the date is confirmed before you drive.</p>
+    </div>
+    <ol class="steps">
+      <li><strong>Send the request</strong><span>Device, symptom and the best way to reach you. Photos help.</span></li>
+      <li><strong>Pick a date</strong><span>I reply with the next Greenville trip, a public meeting spot and a time window.</span></li>
+      <li><strong>Drop off</strong><span>Bring the device and any accessories you want tested with it.</span></li>
+      <li><strong>Diagnosis and quote</strong><span>Free, usually {{ site.times.diagnosis }}. Nothing is done until you approve.</span></li>
+      <li><strong>Repair and return</strong><span>Tested, then back on the next trip or shipped with tracking.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec wash" id="area">
+  <div class="wrap split">
+    <div>
+      <h2>Drop-off and mail-in</h2>
+      <p>Need it sooner than the next trip? <a href="mail-in.html">Mail-in repair</a> starts as soon as it reaches the bench. I don't promise same-day repair before I've seen the device.</p>
+      <p class="small">Also near Goldsboro? See <a href="goldsboro-console-repair.html">Goldsboro console repair</a>.</p>
+    </div>
+    <dl class="contact-list">
+      <div><dt>Drop-off</dt><dd>Greenville trips by appointment, at a public meeting spot</dd></div>
+      <div><dt>Bench</dt><dd>{{ site.city }}, {{ site.region }}</dd></div>
+      <div><dt>Mail-in</dt><dd><a href="mail-in.html">How mail-in works</a></dd></div>
+      <div><dt>Calls and texts</dt><dd>{{ site.hours }}</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="head"><h2>Greenville questions</h2></div>
+    <div class="faq">
+      {%- for f in faq %}
+      <details><summary>{{ f.q }}</summary><div><p>{{ f.a | safe }}</p></div></details>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="sec mat" id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2>Tell me what's broken</h2>
+      <p class="lede">The device, the symptom and that you're in Greenville. I reply within one business day with the next trip date.</p>
+      <div class="actions"><a class="btn btn-white" href="request.html?device=console&amp;utm_source=greenville&amp;utm_medium=local-page&amp;utm_campaign=console-repair">Start a Greenville repair</a></div>
+    </div>
+    <div>
+      <p class="small" style="margin:0">Call or text</p>
+      <a class="big-phone" href="tel:{{ site.phone | tel }}">{{ site.phone }}</a>
+      <p style="margin:0">{{ site.hours }}. Free diagnosis, {{ site.times.warrantyDays }}-day warranty.</p>
+    </div>
+  </div>
+</section>
