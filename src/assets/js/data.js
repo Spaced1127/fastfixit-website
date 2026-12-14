@@ -19,7 +19,8 @@ window.FFI_DATA = {
           "category": "power",
           "check": "Standby rail, power supply and the first-stage regulators. We check for a short before applying power.",
           "time": "2–4 days",
-          "from": 79
+          "from": 79,
+          "partsExtra": true
         },
         {
           "id": "no-video",
@@ -175,7 +176,8 @@ window.FFI_DATA = {
           "category": "power",
           "check": "Standby rail, power button and the first-stage regulators.",
           "time": "2–4 days",
-          "from": 79
+          "from": 79,
+          "partsExtra": true
         },
         {
           "id": "other",
@@ -197,7 +199,8 @@ window.FFI_DATA = {
           "category": "power",
           "check": "Standby circuit, charge IC, battery and the power button.",
           "time": "2–5 days",
-          "from": 79
+          "from": 79,
+          "partsExtra": true
         },
         {
           "id": "no-display",

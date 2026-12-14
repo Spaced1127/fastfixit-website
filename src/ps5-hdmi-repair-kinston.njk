@@ -6,9 +6,9 @@
   eleventyComputed: {
     title: (data) => `PS5 & Xbox HDMI Repair, Kinston NC, from $${data.site.prices.hdmi} | FastFixIt`,
     ogTitle: "PS5 and Xbox HDMI port repair in Kinston, NC",
-    description: (data) => `From $${data.site.prices.hdmi} + parts in Kinston, NC: HDMI port replacement for PS5, Xbox and PS4. Free diagnosis, written quote, 90-day warranty. Mail-in too.`,
+    description: (data) => `From $${data.site.prices.hdmi} in Kinston, NC: HDMI port replacement for PS5, Xbox and PS4. Free diagnosis, written quote, 90-day warranty. Mail-in too.`,
     faq: (data) => [
-      { q: "How much does PS5 HDMI repair cost in Kinston?", a: `HDMI port replacement starts at $${data.site.prices.hdmi} plus the port. Diagnosis is free, and you get a written quote with the part price before any work starts.` },
+      { q: "How much does PS5 HDMI repair cost in Kinston?", a: `HDMI port replacement starts at $${data.site.prices.hdmi}. Diagnosis is free, and you get a written quote before any work starts.` },
       { q: "How long does an HDMI repair take?", a: `Diagnosis is usually ${data.site.times.diagnosis}. Most HDMI jobs are done 2–4 business days after you approve the quote. If the port has to be ordered, I'll tell you the day I know.` },
       { q: "What if it's only the cable or the TV?", a: "I test the cable and the display first. If the console is fine, you pay nothing and I'll tell you what I found." },
       { q: "Do you fix Xbox and PS4 HDMI ports too?", a: "Yes. Xbox Series X and S, Xbox One, PS4 and PS5 get the same port replacement and output test." },
@@ -26,7 +26,7 @@
           "@id": page + "#service",
           name: "PS5 and Xbox HDMI port replacement in Kinston, NC",
           serviceType: "Game console HDMI port replacement",
-          description: "Board-level HDMI port replacement for PS5, PS4, Xbox Series X|S and Xbox One. Starting labor price, plus parts and tax.",
+          description: "Board-level HDMI port replacement for PS5, PS4, Xbox Series X|S and Xbox One. Starting price, plus tax.",
           provider: { "@id": url + "/#business" },
           areaServed: list(data.towns).map((name) => ({ "@type": "City", name, containedInPlace: { "@type": "State", name: "North Carolina" } })),
           offers: { "@type": "Offer", priceCurrency: "USD", priceSpecification: { "@type": "PriceSpecification", priceCurrency: "USD", minPrice: data.site.prices.hdmi } }
@@ -46,7 +46,7 @@
   <div class="wrap">
     <p class="crumbs"><a href="./">Home</a> / <a href="services.html">Services &amp; prices</a> / HDMI repair</p>
     <h1>PS5 and Xbox HDMI repair in {{ site.city }}</h1>
-    <p class="lede">No picture, a loose port, or a cable that falls out. I replace the HDMI port at board level and test every output before it goes back. From ${{ site.prices.hdmi }} + parts, with a free diagnosis first.</p>
+    <p class="lede">No picture, a loose port, or a cable that falls out. I replace the HDMI port at board level and test every output before it goes back. From ${{ site.prices.hdmi }}, with a free diagnosis first.</p>
     <div class="actions">
       <a class="btn" href="request.html?device=console&amp;fault=no-video">Get an HDMI quote</a>
       <a class="btn btn-line" href="mail-in.html">How mail-in works</a>
@@ -78,20 +78,20 @@
   <div class="wrap split">
     <div>
       <h2>What it costs</h2>
-      <p class="lede">Labor starts at ${{ site.prices.hdmi }}. The replacement port is extra, and its price is on your written quote before I order it.</p>
+      <p class="lede">HDMI port replacement starts at ${{ site.prices.hdmi }}. You get the full price on a written quote before I start.</p>
       <div class="scroll">
         <table class="rates">
           <thead>
             <tr><th scope="col">Job</th><th scope="col">What's included</th><th scope="col">Price</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">HDMI port replacement</th><td>Old port removed, pads cleaned, new port fitted, every output tested</td><td><span class="amt">${{ site.prices.hdmi }}</span><br><span class="small">+ parts</span></td></tr>
+            <tr><th scope="row">HDMI port replacement</th><td>Old port removed, pads cleaned, new port fitted, every output tested</td><td><span class="amt">${{ site.prices.hdmi }}</span></td></tr>
             <tr><th scope="row">Diagnosis</th><td>Cable and TV checked first, then the port and the circuit behind it</td><td>Free</td></tr>
             <tr><th scope="row">Warranty</th><td>{{ site.times.warrantyDays }} days on my workmanship, in writing</td><td>Included</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="small" style="margin-top:16px">Shops nearby quote {{ site.prices.storefrontHdmi }} for the same job. Starting labor price, + parts and tax; the written quote is the final word.</p>
+      <p class="small" style="margin-top:16px">Shops nearby quote {{ site.prices.storefrontHdmi }} for the same job. Starting price, plus tax; the written quote is the final word.</p>
     </div>
     <figure class="photo">
       {% pic "ps5-hdmi-board", "A PS5 HDMI port soldered to the board, seen close up on the bench.", "(max-width: 860px) 100vw, 560px" %}

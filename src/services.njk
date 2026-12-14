@@ -4,7 +4,7 @@
   permalink: "/services.html",
   title: "Services & prices | FastFixIt Electronics",
   ogTitle: "Services and starting prices | FastFixIt Electronics",
-  description: "Console, controller, handheld and computer repair at board level in Kinston, NC. HDMI ports from $100 + parts, stick drift from $40. Free diagnosis, written quote, 90-day warranty.",
+  description: "Console, controller, handheld and computer repair at board level in Kinston, NC. HDMI ports from $100, stick drift from $40. Free diagnosis, written quote, 90-day warranty.",
   nav: "services",
   eleventyComputed: {
     schema: (data) => {
@@ -16,9 +16,9 @@
           { "@type": "ListItem", position: 1, name: "Home", item: url + "/" },
           { "@type": "ListItem", position: 2, name: "Services & prices", item: url + "/services.html" }
         ] },
-        svc("Console HDMI port replacement", "PS5 and Xbox HDMI port replacement. Starting labor price, plus parts and tax.", data.site.prices.hdmi),
-        svc("Stick drift repair", "Stick drift repair for controllers and handhelds. Starting labor price, plus parts and tax.", data.site.prices.drift),
-        svc("Won't power on repair", "Repair for consoles, handhelds and computers that won't power on or won't boot. Starting labor price, plus parts and tax.", data.site.prices.noPower)
+        svc("Console HDMI port replacement", "PS5 and Xbox HDMI port replacement. Starting price, plus tax.", data.site.prices.hdmi),
+        svc("Stick drift repair", "Stick drift repair for controllers and handhelds. Starting price, plus tax.", data.site.prices.drift),
+        svc("Won't power on repair", "Repair for consoles, handhelds and computers that won't power on or won't boot. Starting price, plus parts and tax.", data.site.prices.noPower)
       ];
     }
   }
@@ -51,7 +51,7 @@
         </tbody>
       </table>
     </div>
-    <p class="small" style="margin-top:16px">* Starting labor prices, + parts and tax. Times are business days after you approve the quote; diagnosis usually takes {{ site.times.diagnosis }} before that, and a part on order can add time. The written quote is the final word. Shops nearby quote {{ site.prices.storefrontHdmi }} for the same HDMI job.</p>
+    <p class="small" style="margin-top:16px">* Starting prices, plus tax. Won't-power-on repairs are plus parts. Times are business days after you approve the quote; diagnosis usually takes {{ site.times.diagnosis }} before that, and a part on order can add time. The written quote is the final word. Shops nearby quote {{ site.prices.storefrontHdmi }} for the same HDMI job.</p>
     <p class="small" style="margin-bottom:0"><a href="request.html">Not listed? Ask about your device</a> · <a href="mail-in.html">Not local? How mail-in works</a> · <a href="ps5-hdmi-repair-kinston.html">Kinston HDMI repair</a> · <a href="greenville-console-repair.html">Greenville</a> · <a href="goldsboro-console-repair.html">Goldsboro</a></p>
   </div>
 </section>
@@ -69,7 +69,7 @@
         <li>Liquid damage</li>
         <li>Retro recaps and output mods</li>
       </ul>
-      <p>HDMI ports from ${{ site.prices.hdmi }} + parts. <a href="ps5-hdmi-repair-kinston.html">PS5 and Xbox HDMI repair</a></p>
+      <p>HDMI ports from ${{ site.prices.hdmi }}. <a href="ps5-hdmi-repair-kinston.html">PS5 and Xbox HDMI repair</a></p>
     </div>
     <div class="pair">
       <figure>{% pic "ps5-rear-before", "The rear of a PS5 with the HDMI port pushed into the shell.", "(max-width: 860px) 50vw, 25vw", "eager" %}<figcaption>Before: HDMI port pushed in</figcaption></figure>
@@ -90,7 +90,7 @@
         <li>Charge ports and batteries</li>
         <li>Liquid damage</li>
       </ul>
-      <p>Stick drift from ${{ site.prices.drift }} + parts. <a href="switch-drift-repair-kinston.html">Switch and controller drift repair</a></p>
+      <p>Stick drift from ${{ site.prices.drift }}. <a href="switch-drift-repair-kinston.html">Switch and controller drift repair</a></p>
     </div>
     <figure class="photo">{% pic "bench-stick", "The charge port board inside a Nintendo Switch.", "(max-width: 860px) 100vw, 45vw" %}</figure>
   </div>

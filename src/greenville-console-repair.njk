@@ -5,10 +5,10 @@
   eleventyComputed: {
     title: (data) => `Console & HDMI Repair, Greenville NC, from $${data.site.prices.hdmi} | FastFixIt`,
     ogTitle: "Console and HDMI repair for Greenville, NC",
-    description: (data) => `From $${data.site.prices.hdmi} + parts for Greenville, NC and ECU: PS5, Xbox and Switch HDMI, drift and power repair. Drop-off by appointment or mail-in.`,
+    description: (data) => `From $${data.site.prices.hdmi} for Greenville, NC and ECU: PS5, Xbox and Switch HDMI, drift and power repair. Drop-off by appointment or mail-in.`,
     faq: (data) => [
       { q: "Do I have to drive to Kinston?", a: "No. Greenville drop-off is by appointment on scheduled trips, and mail-in is available. Send a request and I'll confirm the next date or the shipping address." },
-      { q: "How much does console repair cost in Greenville?", a: `HDMI port replacement starts at $${data.site.prices.hdmi} plus the port, stick drift at $${data.site.prices.drift} and won't power on at $${data.site.prices.noPower}, all plus parts. Diagnosis is free, and you get a written quote before any work starts.` },
+      { q: "How much does console repair cost in Greenville?", a: `HDMI port replacement starts at $${data.site.prices.hdmi}, stick drift at $${data.site.prices.drift}, and won't power on at $${data.site.prices.noPower} plus parts. Diagnosis is free, and you get a written quote before any work starts.` },
       { q: "How long does it take?", a: "Most HDMI jobs are done 2–4 business days after you approve the quote. Greenville returns go back on the next trip, or I ship it back with tracking and confirm the cost first." },
       { q: "Can you meet on campus?", a: "I meet at a public location in the Greenville area by appointment. Bring the device in a bag, with a note of your name and phone number inside. FastFixIt isn't affiliated with or endorsed by ECU." },
       { q: "What if it's only the cable or the TV?", a: "I test the cable and the display first. If the console is fine, you pay nothing and I'll tell you what I found." },
@@ -26,7 +26,7 @@
           "@id": page + "#service",
           name: "Console and HDMI repair for Greenville, NC",
           serviceType: "Game console repair",
-          description: "Board-level console and controller repair for Greenville, NC, with drop-off by appointment on scheduled trips or mail-in. Starting labor prices, plus parts and tax.",
+          description: "Board-level console and controller repair for Greenville, NC, with drop-off by appointment on scheduled trips or mail-in. Starting prices, plus tax; won't-power-on repairs are plus parts.",
           provider: { "@id": url + "/#business" },
           areaServed: [{ "@type": "City", name: "Greenville", containedInPlace: { "@type": "State", name: "North Carolina" } }],
           offers: [
@@ -50,7 +50,7 @@
   <div class="wrap">
     <p class="crumbs"><a href="./">Home</a> / <a href="services.html">Services &amp; prices</a> / Greenville</p>
     <h1>Console and HDMI repair for Greenville</h1>
-    <p class="lede">Board-level repair from my {{ site.city }} bench, with Greenville drop-off by appointment on scheduled trips. Or mail it in. HDMI ports from ${{ site.prices.hdmi }} + parts, diagnosis free.</p>
+    <p class="lede">Board-level repair from my {{ site.city }} bench, with Greenville drop-off by appointment on scheduled trips. Or mail it in. HDMI ports from ${{ site.prices.hdmi }}, diagnosis free.</p>
     <div class="actions">
       <a class="btn" href="request.html?device=console&amp;utm_source=greenville&amp;utm_medium=local-page&amp;utm_campaign=console-repair">Start a Greenville repair</a>
       <a class="btn btn-line" href="mail-in.html">How mail-in works</a>
@@ -86,7 +86,7 @@
   <div class="wrap">
     <div class="head">
       <h2>What it costs</h2>
-      <p class="lede">The common jobs have a published starting price. Parts and tax are extra, and everything is on the written quote before work starts.</p>
+      <p class="lede">The common jobs have a published starting price, plus tax. Everything is on the written quote before work starts.</p>
     </div>
     <div class="scroll">
       <table class="rates">
@@ -94,8 +94,8 @@
           <tr><th scope="col">Job</th><th scope="col">What's included</th><th scope="col">From</th></tr>
         </thead>
         <tbody>
-          <tr><th scope="row">HDMI port replacement</th><td>Old port removed, new port fitted, every output tested</td><td><span class="amt">${{ site.prices.hdmi }}</span><br><span class="small">+ parts</span></td></tr>
-          <tr><th scope="row">Stick drift</th><td>Module replaced, stick recalibrated, buttons tested</td><td><span class="amt">${{ site.prices.drift }}</span><br><span class="small">+ parts</span></td></tr>
+          <tr><th scope="row">HDMI port replacement</th><td>Old port removed, new port fitted, every output tested</td><td><span class="amt">${{ site.prices.hdmi }}</span></td></tr>
+          <tr><th scope="row">Stick drift</th><td>Module replaced, stick recalibrated, buttons tested</td><td><span class="amt">${{ site.prices.drift }}</span></td></tr>
           <tr><th scope="row">Won't power on</th><td>Power fault traced and repaired, then a long test run</td><td><span class="amt">${{ site.prices.noPower }}</span><br><span class="small">+ parts</span></td></tr>
           <tr><th scope="row">Everything else</th><td>Quoted after a free diagnosis</td><td>Quoted</td></tr>
         </tbody>

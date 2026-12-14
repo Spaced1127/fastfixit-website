@@ -79,8 +79,8 @@
     }
   }
 
-  function formatPrice(value) {
-    return value == null ? "Quoted after inspection" : "From $" + value + " + parts";
+  function formatPrice(value, partsExtra) {
+    return value == null ? "Quoted after inspection" : "From $" + value + (partsExtra ? " + parts" : "");
   }
 
   function update() {
@@ -91,7 +91,7 @@
     ticket.fault.textContent = fault ? fault.label : "Choose a symptom";
     ticket.check.textContent = fault ? fault.check : "—";
     ticket.time.textContent = fault ? fault.time : "—";
-    ticket.price.textContent = fault ? formatPrice(fault.from) : "—";
+    ticket.price.textContent = fault ? formatPrice(fault.from, fault.partsExtra) : "—";
 
     if (fault) {
       ticket.cta.textContent = "Request this repair";
@@ -99,7 +99,7 @@
       if (status) {
         status.textContent =
           "Estimate updated: " + device.label + ", " + fault.label + ". Price " +
-          (fault.from == null ? "quoted after inspection" : "from $" + fault.from + " plus parts") +
+          (fault.from == null ? "quoted after inspection" : "from $" + fault.from + (fault.partsExtra ? " plus parts" : "")) +
           ". Typical bench time " + fault.time + " after approval.";
       }
     } else {

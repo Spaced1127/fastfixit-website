@@ -5,10 +5,10 @@
   eleventyComputed: {
     title: (data) => `Console & HDMI Repair, Goldsboro NC, from $${data.site.prices.hdmi} | FastFixIt`,
     ogTitle: "Console and HDMI repair for Goldsboro, NC",
-    description: (data) => `From $${data.site.prices.hdmi} + parts for Goldsboro, NC and Seymour Johnson AFB: console HDMI, drift and power repair. Drop-off by appointment or mail-in.`,
+    description: (data) => `From $${data.site.prices.hdmi} for Goldsboro, NC and Seymour Johnson AFB: console HDMI, drift and power repair. Drop-off by appointment or mail-in.`,
     faq: (data) => [
       { q: "Do I have to drive to Kinston?", a: "No. Goldsboro drop-off is by appointment on scheduled trips, and mail-in is available. Send a request and I'll confirm the next date or the shipping address." },
-      { q: "How much does console repair cost in Goldsboro?", a: `HDMI port replacement starts at $${data.site.prices.hdmi} plus the port, stick drift at $${data.site.prices.drift} and won't power on at $${data.site.prices.noPower}, all plus parts. Diagnosis is free, and you get a written quote before any work starts.` },
+      { q: "How much does console repair cost in Goldsboro?", a: `HDMI port replacement starts at $${data.site.prices.hdmi}, stick drift at $${data.site.prices.drift}, and won't power on at $${data.site.prices.noPower} plus parts. Diagnosis is free, and you get a written quote before any work starts.` },
       { q: "How long does it take?", a: "Most HDMI jobs are done 2–4 business days after you approve the quote. Goldsboro returns go back on the next trip, or I ship it back with tracking and confirm the cost first." },
       { q: "Can you meet near Seymour Johnson AFB?", a: "I meet at a public Goldsboro-area location by appointment. You don't need base access, and you don't need to come to Kinston. FastFixIt isn't affiliated with or endorsed by the U.S. Air Force or Seymour Johnson AFB." },
       { q: "Another shop said it needs a whole new board. Can I get a second opinion?", a: "Yes. Diagnosis is free. If a port or a trace can be repaired properly, I'll quote that instead of a board swap." },
@@ -27,7 +27,7 @@
           "@id": page + "#service",
           name: "Console and HDMI repair for Goldsboro, NC",
           serviceType: "Game console repair",
-          description: "Board-level console and controller repair for Goldsboro, NC, with drop-off by appointment on scheduled trips or mail-in. Starting labor prices, plus parts and tax.",
+          description: "Board-level console and controller repair for Goldsboro, NC, with drop-off by appointment on scheduled trips or mail-in. Starting prices, plus tax; won't-power-on repairs are plus parts.",
           provider: { "@id": url + "/#business" },
           areaServed: [
             { "@type": "City", name: "Goldsboro", containedInPlace: { "@type": "State", name: "North Carolina" } },
@@ -54,7 +54,7 @@
   <div class="wrap">
     <p class="crumbs"><a href="./">Home</a> / <a href="services.html">Services &amp; prices</a> / Goldsboro</p>
     <h1>Console repair for Goldsboro and Seymour Johnson AFB</h1>
-    <p class="lede">Board-level repair from my {{ site.city }} bench, with Goldsboro drop-off by appointment on scheduled trips. Or mail it in. HDMI ports from ${{ site.prices.hdmi }} + parts, diagnosis free.</p>
+    <p class="lede">Board-level repair from my {{ site.city }} bench, with Goldsboro drop-off by appointment on scheduled trips. Or mail it in. HDMI ports from ${{ site.prices.hdmi }}, diagnosis free.</p>
     <div class="actions">
       <a class="btn" href="request.html?device=console&amp;utm_source=goldsboro&amp;utm_medium=local-page&amp;utm_campaign=console-repair">Start a Goldsboro repair</a>
       <a class="btn btn-line" href="mail-in.html">How mail-in works</a>
@@ -90,7 +90,7 @@
   <div class="wrap">
     <div class="head">
       <h2>What it costs</h2>
-      <p class="lede">The common jobs have a published starting price. Parts and tax are extra, and everything is on the written quote before work starts.</p>
+      <p class="lede">The common jobs have a published starting price, plus tax. Everything is on the written quote before work starts.</p>
     </div>
     <div class="scroll">
       <table class="rates">
@@ -98,8 +98,8 @@
           <tr><th scope="col">Job</th><th scope="col">What's included</th><th scope="col">From</th></tr>
         </thead>
         <tbody>
-          <tr><th scope="row">HDMI port replacement</th><td>Old port removed, new port fitted, every output tested</td><td><span class="amt">${{ site.prices.hdmi }}</span><br><span class="small">+ parts</span></td></tr>
-          <tr><th scope="row">Stick drift</th><td>Module replaced, stick recalibrated, buttons tested</td><td><span class="amt">${{ site.prices.drift }}</span><br><span class="small">+ parts</span></td></tr>
+          <tr><th scope="row">HDMI port replacement</th><td>Old port removed, new port fitted, every output tested</td><td><span class="amt">${{ site.prices.hdmi }}</span></td></tr>
+          <tr><th scope="row">Stick drift</th><td>Module replaced, stick recalibrated, buttons tested</td><td><span class="amt">${{ site.prices.drift }}</span></td></tr>
           <tr><th scope="row">Won't power on</th><td>Power fault traced and repaired, then a long test run</td><td><span class="amt">${{ site.prices.noPower }}</span><br><span class="small">+ parts</span></td></tr>
           <tr><th scope="row">Everything else</th><td>Quoted after a free diagnosis</td><td>Quoted</td></tr>
         </tbody>
