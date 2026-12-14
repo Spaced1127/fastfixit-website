@@ -1,0 +1,102 @@
+---js
+{
+  layout: "base.njk",
+  permalink: "/for-sale.html",
+  nav: "sale",
+  title: "Refurbished Consoles for Sale in Kinston, NC | FastFixIt",
+  ogTitle: "Consoles for sale | FastFixIt Electronics",
+  description: "Refurbished game consoles, repaired and tested on my bench in Kinston, NC. Written warranty listed on each one. Text to ask, pay at pickup.",
+  scripts: ["forsale.js"],
+  styles: ["pages/forsale.css"],
+  schema: [
+    { "@type": "BreadcrumbList", itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://fastfixitelectronics.com/" },
+      { "@type": "ListItem", position: 2, name: "Consoles for sale", item: "https://fastfixitelectronics.com/for-sale.html" }
+    ] }
+  ]
+}
+---
+<div class="page-head">
+<div class="wrap">
+  <p class="crumbs"><a href="./">Home</a> / For sale</p>
+  <h1>Consoles for sale</h1>
+  <p class="lede">Consoles I've repaired and tested on my bench. The warranty is in writing and shown on each listing. Pickup in {{ site.city }}, {{ site.region }}.</p>
+</div>
+</div>
+
+<section class="sec sale-sec" id="listings" aria-labelledby="listings-h">
+  <div class="wrap">
+    <h2 class="sr" id="listings-h">Listings</h2>
+
+    <noscript>
+      <style>.sale-js { display: none !important; }</style>
+      <div class="note">
+        <p>The listings need JavaScript to load. Call or text <a href="tel:{{ site.phone | tel }}">{{ site.phone }}</a> and I'll tell you what I have.</p>
+        {%- if site.ebayStoreUrl %}
+        <p>You can also see <a href="{{ site.ebayStoreUrl }}" rel="noopener">my eBay store</a>.</p>
+        {%- endif %}
+      </div>
+    </noscript>
+
+    <div class="sale-js">
+      <p class="sr" role="status" aria-live="polite" data-sale-status>Loading listings.</p>
+
+      <div class="sale-grid" data-sale-skeleton aria-hidden="true">
+        <div class="sale-card sale-skel"><div class="sale-photo"></div><div class="sale-body"><i></i><i></i><i></i></div></div>
+        <div class="sale-card sale-skel"><div class="sale-photo"></div><div class="sale-body"><i></i><i></i><i></i></div></div>
+        <div class="sale-card sale-skel"><div class="sale-photo"></div><div class="sale-body"><i></i><i></i><i></i></div></div>
+      </div>
+
+      <div class="sale-list" data-sale-grid hidden></div>
+
+      <div class="note sale-state" data-sale-empty hidden>
+        <p><strong>Nothing for sale right now.</strong> Check back, or text me what you're looking for.</p>
+        <p class="actions"><a class="btn btn-sm" href="sms:{{ site.phone | tel }}">Text {{ site.phone }}</a></p>
+      </div>
+
+      <div class="alert sale-state" data-sale-error hidden>
+        <p><strong>Couldn't load the listings.</strong> Call or text <a href="tel:{{ site.phone | tel }}">{{ site.phone }}</a> and I'll tell you what I have.</p>
+        <p class="actions"><button class="btn btn-sm" type="button" data-sale-retry>Try again</button> <a class="btn btn-sm btn-line" href="sms:{{ site.phone | tel }}">Text me</a></p>
+      </div>
+    </div>
+
+    {%- if site.ebayStoreUrl %}
+    <p class="sale-ebay">More listings on my <a href="{{ site.ebayStoreUrl }}" rel="noopener">eBay store</a>.</p>
+    {%- endif %}
+  </div>
+</section>
+
+<section class="sec wash" id="refurbished">
+  <div class="wrap split">
+    <div>
+      <h2>What “refurbished” means here</h2>
+      <p class="lede">Every console here went through my bench the same way a customer repair does.</p>
+      <div class="callout" style="margin-top:32px">
+        <h3>Written warranty</h3>
+        <p>The warranty length is on each listing. It covers the hardware I sold you working: if it stops working from normal use during that time, bring it back and I'll fix it. New damage after pickup, like drops or liquid, isn't covered. Listings marked “No warranty” are sold as described.</p>
+      </div>
+    </div>
+    <dl class="tests">
+      <div><dt>Repaired</dt><dd>The fault is fixed at board level, and the listing says what I did.</dd></div>
+      <div><dt>Cleaned</dt><dd>Opened up and cleaned inside and out.</dd></div>
+      <div><dt>Tested</dt><dd>Power, video, audio, inputs, wireless and heat, then a long run with a real game.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="sec" id="buying">
+  <div class="wrap">
+    <div class="head">
+      <h2>How buying works</h2>
+      <p class="lede">No checkout and no shipping. You see it before you pay.</p>
+    </div>
+    <ol class="steps sale-steps">
+      <li><strong>Text me or ask me to hold it</strong><span>Text about any listing, or use the hold form. A hold is set once I reply.</span></li>
+      <li><strong>See it in {{ site.city }}</strong><span>We set a pickup time in {{ site.city }}, and you look it over.</span></li>
+      <li><strong>Pay at pickup</strong><span>You pay when you take it home, with the warranty in writing.</span></li>
+    </ol>
+    <p class="small sale-foot">Questions? Call or text <a href="tel:{{ site.phone | tel }}">{{ site.phone }}</a>.{% if site.ebayStoreUrl %} More listings on my <a href="{{ site.ebayStoreUrl }}" rel="noopener">eBay store</a>.{% endif %}</p>
+  </div>
+</section>
+
+{% include "sale-dialogs.njk" %}

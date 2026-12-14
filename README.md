@@ -72,7 +72,7 @@ Photo credits for the Greenville and Goldsboro pages are in `src/assets/img/CRED
 
 Unchanged in how it works: requests are saved to D1, emailed through Resend, checked by Turnstile, and can create a RepairTracker ticket. See comments in `worker/wrangler.toml`.
 
-**New in this version:** a submission limit (5 per connection and 3 per email address per hour) so the form can't be used to flood your inbox or send junk emails. To turn it on:
+**New in this version:** the For sale listings (above) and a submission limit (5 per connection and 3 per email address per hour) so the form can't be used to flood your inbox or send junk emails. To turn it on:
 
 ```bash
 cd worker
@@ -84,9 +84,29 @@ If the new table is missing, the form keeps working without the limit.
 
 Secrets (`ADMIN_TOKEN`, `RESEND_API_KEY`, `TURNSTILE_SECRET`, `TRACKER_INTAKE_TOKEN`) are set with `npx wrangler secret put NAME` and are never stored in this repo.
 
+## Consoles for sale
+
+The **For sale** page (`for-sale.html`) and the **PS5 for sale in Kinston** page (`ps5-for-sale-kinston.html`, same listings with PS5s on top) load your listings live from the backend. Nothing to rebuild when inventory changes.
+
+To manage listings, open `admin.html` on your phone, paste your `ADMIN_TOKEN`, and switch to the **For sale** tab:
+
+- **Add a console:** title, price, condition, warranty days, what's included, description, and photos straight from your camera (they're shrunk automatically before upload).
+- **One tap status:** Available, On hold, Sold (stays on the site for 14 days marked "Sold"), Hidden.
+- **Hold requests:** when a buyer taps "Ask me to hold it" you get an email, and it shows at the top of the tab with Call/Text/Email buttons. Marking the listing "On hold" is up to you.
+
+Turn it on once (creates the tables for listings, photos and hold requests):
+
+```bash
+cd worker
+npx wrangler d1 execute fastfixit-requests --remote --file=migrations/005-inventory.sql
+npx wrangler deploy
+```
+
+Put your eBay store link in `ebayStoreUrl` in `site.json` to show "More on my eBay store". API details: `worker/INVENTORY_API.md`.
+
 ## Private pages
 
-- `admin.html`: your request inbox. Paste your `ADMIN_TOKEN` to open it.
+- `admin.html`: your repair request inbox and For sale manager. Paste your `ADMIN_TOKEN` to open it.
 - `review.html`: printable 3.5 × 2 in review cards with a QR code. Set `reviewUrl` in `site.json` to your Google "Ask for reviews" link (`g.page/r/...`) when you have it.
 
 ## After launching

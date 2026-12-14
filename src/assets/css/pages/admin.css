@@ -41,3 +41,76 @@ code { font-size: .875em; background: var(--wash); padding: 1px 5px; border-radi
 .admin-tracker__ticket { font-weight: 650; }
 .admin-tracker__status, .admin-tracker__note { font-size: .875rem; color: var(--muted); overflow-wrap: anywhere; }
 .admin-tracker__error { color: var(--bad); font-size: .875rem; margin: 0; }
+
+/* Tabs (admin-sale.js) */
+.adm-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 24px; border-bottom: 1px solid var(--line); }
+.adm-tabs { display: flex; gap: 4px; }
+.adm-tab { min-height: 48px; padding: 10px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--muted); font: 600 1rem/1.2 var(--body); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+.adm-tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--mat); }
+.adm-tab:hover { color: var(--ink); }
+.adm-tab__count { min-width: 22px; padding: 1px 7px; border-radius: 999px; background: var(--mat); color: #fff; font-size: .8125rem; text-align: center; }
+.adm-bar .btn { margin-bottom: 8px; padding-inline: 12px; }
+.adm-panel__intro { margin-bottom: 20px; }
+.adm .btn--sm, .adm .btn-sm { min-height: 44px; }
+
+/* For sale */
+.sale-h { font-size: clamp(1.75rem, 4vw, 2.25rem); margin-bottom: 14px; }
+.sale-status:empty { display: none; }
+.sale-holds { margin-bottom: 32px; }
+.sale-holdlist, .sale-list { display: grid; gap: 14px; }
+.sale-hold { border: 2px solid var(--mat); border-radius: var(--r); padding: 14px 16px; background: color-mix(in srgb, var(--mat) 6%, var(--paper)); }
+.sale-hold p { margin: 0 0 6px; overflow-wrap: anywhere; }
+.sale-hold__head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin-bottom: 4px; }
+.sale-hold__time, .sale-hold__ref, .sale-item__sub { color: var(--muted); font-size: .875rem; }
+.sale-hold__item { font-weight: 600; color: var(--ink); }
+.sale-hold__msg { white-space: pre-wrap; }
+.sale-hold__actions, .sale-item__actions, .sale-formbtns, .sale-toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.sale-hold__actions .btn { flex: 1 1 64px; padding-inline: 6px; }
+.sale-toolbar { margin: 0 0 20px; align-items: center; }
+
+.sale-item { border: 1px solid var(--line); border-radius: var(--r); padding: 12px; background: var(--paper); }
+.sale-item[data-status="sold"], .sale-item[data-status="hidden"] { background: var(--wash); }
+.sale-item[data-status="sold"] .sale-item__thumb, .sale-item[data-status="hidden"] .sale-item__thumb { opacity: .55; }
+.sale-item__top { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 12px; }
+.sale-item__thumb { flex: none; width: 80px; height: 80px; border-radius: var(--r); overflow: hidden; background: var(--wash); border: 1px solid var(--line); display: grid; place-items: center; color: var(--muted); font-size: .75rem; }
+.sale-item__thumb img { width: 100%; height: 100%; object-fit: cover; }
+.sale-item__title { margin: 0 0 2px; overflow-wrap: anywhere; }
+.sale-item__meta { margin: 0; color: var(--ink); font-weight: 600; overflow-wrap: anywhere; }
+.sale-item__sub { margin: 0; }
+.sale-item__actions .btn { flex: 1 1 0; }
+.sale-danger { color: var(--bad); border-color: var(--bad); }
+.sale-danger:hover, .sale-danger-solid, .sale-danger-solid:hover { background: var(--bad); border-color: var(--bad); color: var(--paper); }
+.sale-confirm { margin-top: 10px; padding: 12px; border-left: 4px solid var(--bad); background: color-mix(in srgb, var(--bad) 8%, var(--paper)); border-radius: 0 var(--r) var(--r) 0; }
+.sale-confirm p { margin: 0; color: var(--ink); font-weight: 600; }
+
+/* Segmented status control */
+.seg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1.5px solid var(--line); border-radius: var(--r); overflow: hidden; }
+.seg__btn { min-height: 44px; padding: 6px 2px; border: 0; border-left: 1.5px solid var(--line); background: var(--paper); color: var(--text); font: 600 .875rem/1.15 var(--body); cursor: pointer; }
+.seg__btn:first-child { border-left: 0; }
+.seg__btn:hover { background: var(--wash); }
+.seg__btn[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.seg__btn[data-value="available"][aria-pressed="true"] { background: var(--pass); color: var(--paper); }
+.seg__btn[data-value="hold"][aria-pressed="true"] { background: var(--mat); color: #fff; }
+
+/* Add / edit form */
+.sale-form { margin-bottom: 32px; padding: 16px; border: 1px solid var(--line); border-radius: var(--r); background: var(--wash); }
+.sale-form .sale-h:focus { outline: none; }
+.sale-form input, .sale-form select, .sale-form textarea { background: var(--paper); }
+.sale-formbtns .btn { flex: 1 1 140px; }
+.sale-formerr { margin: 0 0 12px; }
+.sale-grid { list-style: none; padding: 0; margin: 0 0 12px; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+.sale-grid:empty { display: none; }
+.sale-tile { position: relative; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; background: var(--paper); }
+.sale-tile:first-child { border: 2px solid var(--mat); }
+.sale-tile img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.sale-tile__badge { position: absolute; top: 6px; left: 6px; padding: 2px 8px; border-radius: 999px; background: var(--mat); color: #fff; font-size: .75rem; font-weight: 700; }
+.sale-tile__bar { display: flex; }
+.sale-tile__btn { flex: 1 1 0; min-height: 44px; padding: 4px; border: 0; border-top: 1px solid var(--line); background: var(--paper); color: var(--ink); font: 600 .8125rem/1.1 var(--body); cursor: pointer; }
+.sale-tile__btn + .sale-tile__btn { border-left: 1px solid var(--line); }
+.sale-tile__btn--x { color: var(--bad); }
+.sale-tile__btn.is-armed { background: var(--bad); color: var(--paper); }
+.sale-tile__btn:disabled { opacity: .5; cursor: default; }
+.field .sale-pick { display: flex; width: 100%; margin: 0; position: relative; font-size: 1rem; color: var(--ink); }
+.sale-pick:focus-within { outline: 3px solid var(--mat); outline-offset: 2px; }
+.sale-progress { margin: 8px 0 0; font-size: .9375rem; color: var(--muted); }
+.sale-progress:empty { display: none; }

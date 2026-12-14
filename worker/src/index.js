@@ -5,11 +5,14 @@
  * GET  /admin/requests       protected list of recent requests
  * PATCH /admin/requests/:ref protected status update
  * GET  /health
+ * /inventory, /admin/inventory, /admin/holds — for-sale listings (see INVENTORY_API.md)
  *
  * Storage: Cloudflare D1 when the DB binding is present. Email through
  * Resend when the email variables are present. The form still works with
  * either one configured; both is the intended setup.
  */
+
+import { handleInventory } from "./inventory.js";
 
 const MAX_BODY_BYTES = 12 * 1024 * 1024;
 const MAX_PHOTOS = 3;
@@ -52,6 +55,12 @@ export default {
         200,
         cors
       );
+    }
+
+    if (url.pathname.startsWith("/inventory") || url.pathname.startsWith("/admin/inventory") || url.pathname.startsWith("/admin/holds/")) {
+      return handleInventory(request, env, cors, url, {
+        json, requireAdmin, rateLimited, verifyTurnstile, resend, escapeHtml, clean, clip, headerSafe, originAllowed
+      });
     }
 
     if (url.pathname === "/admin/requests") {
@@ -548,7 +557,7 @@ function corsHeaders(request, env) {
   const allowed = allowedOrigins(env);
   const origin = request.headers.get("Origin") || "";
   const headers = new Headers({
-    "Access-Control-Allow-Methods": "GET, POST, PATCH, OPTIONS",
+    "Access-Control-Allow-Methods": "GET, POST, PATCH, DELETE, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type, Authorization",
     "Access-Control-Max-Age": "86400",
     "Cache-Control": "no-store",

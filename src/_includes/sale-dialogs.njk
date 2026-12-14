@@ -1,0 +1,88 @@
+{#- Detail and hold dialogs shared by the for-sale pages (filled in by forsale.js). #}
+<dialog class="sale-dlg sale-detail" data-detail aria-labelledby="detail-title">
+  <div class="sale-dlg-in">
+    <div class="sale-dlg-head">
+      <h2 id="detail-title" data-d-title></h2>
+      <button class="sale-x" type="button" data-close aria-label="Close">×</button>
+    </div>
+    <div class="sale-detail-grid">
+      <div class="sale-gal" data-gal>
+        <ul class="sale-gal-track" data-gal-track tabindex="0" aria-label="Photos"></ul>
+        <button class="sale-gal-btn prev" type="button" data-gal-prev aria-label="Previous photo">‹</button>
+        <button class="sale-gal-btn next" type="button" data-gal-next aria-label="Next photo">›</button>
+        <p class="sale-gal-count" data-gal-count aria-live="polite"></p>
+      </div>
+      <div class="sale-detail-info">
+        <p class="sale-status-line" data-d-status hidden></p>
+        <p class="sale-price" data-d-price></p>
+        <dl class="sale-meta" data-d-meta></dl>
+        <p class="sale-desc" data-d-desc></p>
+        <div class="actions" data-d-actions></div>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="sale-dlg sale-hold" data-hold aria-labelledby="hold-title">
+  <div class="sale-dlg-in">
+    <div class="sale-dlg-head">
+      <div>
+        <h2 id="hold-title">Ask me to hold it</h2>
+        <p class="small sale-hold-item" data-hold-item></p>
+      </div>
+      <button class="sale-x" type="button" data-close aria-label="Close">×</button>
+    </div>
+
+    <form class="form sale-form" data-hold-form method="post" novalidate>
+      <p class="small">I'll get back to you to confirm. The hold is set once I reply.</p>
+      <input class="hp" id="hold-website" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <div class="alert" data-hold-alert hidden role="alert" tabindex="-1">
+        <p data-hold-alert-text></p>
+        <ul data-hold-errors></ul>
+      </div>
+
+      <div class="field" data-field="name">
+        <label for="hold-name">Name</label>
+        <input id="hold-name" name="name" type="text" autocomplete="name" maxlength="100" required>
+        <p class="error" id="hold-name-error" hidden></p>
+      </div>
+      <div class="row2">
+        <div class="field" data-field="phone">
+          <label for="hold-phone">Phone</label>
+          <input id="hold-phone" name="phone" type="tel" autocomplete="tel" maxlength="30">
+          <p class="error" id="hold-phone-error" hidden></p>
+        </div>
+        <div class="field" data-field="email">
+          <label for="hold-email">Email</label>
+          <input id="hold-email" name="email" type="email" autocomplete="email" maxlength="200">
+          <p class="error" id="hold-email-error" hidden></p>
+        </div>
+      </div>
+      <div class="field">
+        <span class="label" id="hold-contact-label">Best way to reach you</span>
+        <div class="choices-row sale-choices" role="radiogroup" aria-labelledby="hold-contact-label">
+          <label class="choice" for="hold-c-text"><input type="radio" id="hold-c-text" name="contact" value="text" checked> Text</label>
+          <label class="choice" for="hold-c-call"><input type="radio" id="hold-c-call" name="contact" value="call"> Call</label>
+          <label class="choice" for="hold-c-email"><input type="radio" id="hold-c-email" name="contact" value="email"> Email</label>
+        </div>
+      </div>
+      <div class="field">
+        <label for="hold-message">Anything else? <span class="muted">(optional)</span></label>
+        <textarea id="hold-message" name="message" maxlength="1000" rows="3" placeholder="When you could pick it up, questions about it"></textarea>
+      </div>
+      <div class="sale-turnstile" data-turnstile></div>
+      <div class="actions">
+        <button class="btn" type="submit" data-hold-submit>Send hold request</button>
+        <button class="btn btn-line" type="button" data-close>Cancel</button>
+      </div>
+    </form>
+
+    <div class="success" data-hold-success hidden role="status" tabindex="-1">
+      <h3>Got it</h3>
+      <p>Reference <strong data-hold-ref>—</strong></p>
+      <p>I'll get back to you to confirm the hold on <strong data-hold-success-item></strong>. It isn't set until I reply.</p>
+      <div class="actions"><button class="btn" type="button" data-close>Done</button></div>
+    </div>
+  </div>
+</dialog>

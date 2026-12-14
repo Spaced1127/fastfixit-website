@@ -1,0 +1,124 @@
+---js
+{
+  layout: "base.njk",
+  permalink: "/ps5-for-sale-kinston.html",
+  nav: "sale",
+  title: "PS5 for Sale in Kinston, NC | Refurbished with Warranty",
+  ogTitle: "PS5 for sale in Kinston, NC | FastFixIt Electronics",
+  description: "PS5 for sale in Kinston, NC: consoles repaired and tested on my bench, with a written warranty. Text to ask, see it, pay at pickup.",
+  scripts: ["forsale.js"],
+  styles: ["pages/forsale.css"],
+  eleventyComputed: {
+    faq: (data) => [
+      { q: "How long is the warranty on a PS5?", a: `Usually ${data.site.times.warrantyDays} days, in writing. The exact length is on each listing. It covers the console I sold you working; new damage after pickup, like drops or liquid, isn't covered.` },
+      { q: "Can I see it before I buy?", a: "Yes. You look it over at pickup in Kinston before you pay. Text me to set a time." },
+      { q: "Do you take trade-ins?", a: "Ask me. Text what you have and I'll tell you." },
+      { q: "Do you ship?", a: "Sales are pickup in Kinston. If you're farther away, ask about shipping." },
+      { q: "Which PS5 model is it?", a: "The model number is in each listing, along with what's included. If you need to know anything else, text me." }
+    ],
+    schema: (data) => {
+      const url = data.site.url;
+      const strip = (h) => String(h).replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+      return [
+        { "@type": "FAQPage", mainEntity: (data.faq || []).map((f) => ({ "@type": "Question", name: strip(f.q), acceptedAnswer: { "@type": "Answer", text: strip(f.a) } })) },
+        { "@type": "BreadcrumbList", itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: url + "/" },
+          { "@type": "ListItem", position: 2, name: "For sale", item: url + "/for-sale.html" },
+          { "@type": "ListItem", position: 3, name: "PS5", item: url + "/ps5-for-sale-kinston.html" }
+        ] }
+      ];
+    }
+  }
+}
+---
+<div class="page-head">
+<div class="wrap">
+  <p class="crumbs"><a href="./">Home</a> / <a href="for-sale.html">For sale</a> / PS5</p>
+  <h1>PS5 for sale in Kinston</h1>
+  <p class="lede">PS5s I've repaired and tested on my bench in {{ site.city }}, each with the warranty in writing on the listing. Pickup is in {{ site.city }}. From Greenville or Goldsboro, it's a short drive by appointment.</p>
+</div>
+</div>
+
+<section class="sec sale-sec" id="listings" aria-labelledby="listings-h">
+  <div class="wrap">
+    <h2 class="sr" id="listings-h">Listings</h2>
+
+    <noscript>
+      <style>.sale-js { display: none !important; }</style>
+      <div class="note">
+        <p>The listings need JavaScript to load. Call or text <a href="tel:{{ site.phone | tel }}">{{ site.phone }}</a> and I'll tell you which PS5s I have.</p>
+        {%- if site.ebayStoreUrl %}
+        <p>You can also see <a href="{{ site.ebayStoreUrl }}" rel="noopener">my eBay store</a>.</p>
+        {%- endif %}
+      </div>
+    </noscript>
+
+    <div class="sale-js">
+      <p class="sr" role="status" aria-live="polite" data-sale-status>Loading listings.</p>
+
+      <div class="sale-grid" data-sale-skeleton aria-hidden="true">
+        <div class="sale-card sale-skel"><div class="sale-photo"></div><div class="sale-body"><i></i><i></i><i></i></div></div>
+        <div class="sale-card sale-skel"><div class="sale-photo"></div><div class="sale-body"><i></i><i></i><i></i></div></div>
+        <div class="sale-card sale-skel"><div class="sale-photo"></div><div class="sale-body"><i></i><i></i><i></i></div></div>
+      </div>
+
+      <div class="sale-list" data-sale-grid data-highlight="ps5"
+        data-highlight-label="PS5s in stock"
+        data-other-label="Other consoles for sale"
+        data-highlight-none="No PS5s in stock right now — text me and I'll tell you when one's ready." hidden></div>
+
+      <div class="note sale-state" data-sale-empty hidden>
+        <p><strong>No PS5s in stock right now.</strong> Text me and I'll tell you when one's ready.</p>
+        <p class="actions"><a class="btn btn-sm" href="sms:{{ site.phone | tel }}">Text {{ site.phone }}</a></p>
+      </div>
+
+      <div class="alert sale-state" data-sale-error hidden>
+        <p><strong>Couldn't load the listings.</strong> Call or text <a href="tel:{{ site.phone | tel }}">{{ site.phone }}</a> and I'll tell you which PS5s I have.</p>
+        <p class="actions"><button class="btn btn-sm" type="button" data-sale-retry>Try again</button> <a class="btn btn-sm btn-line" href="sms:{{ site.phone | tel }}">Text me</a></p>
+      </div>
+    </div>
+
+    <p class="sale-ebay"><a href="for-sale.html">All consoles for sale</a>{% if site.ebayStoreUrl %} · More listings on my <a href="{{ site.ebayStoreUrl }}" rel="noopener">eBay store</a>{% endif %}</p>
+  </div>
+</section>
+
+<section class="sec wash" id="checks">
+  <div class="wrap split">
+    <div>
+      <h2>What I check on every PS5 before it's listed</h2>
+      <p class="lede">The same checks I use on PS5 repairs. If something fails, it gets fixed or the console doesn't get listed.</p>
+      <p class="small">Have a PS5 with no picture? <a href="ps5-hdmi-repair-kinston.html">I fix those too.</a></p>
+    </div>
+    <dl class="tests">
+      <div><dt>HDMI port</dt><dd>Checked under the microscope and tested for picture and sound on a known-good display.</dd></div>
+      <div><dt>Cooling</dt><dd>Dust cleared and the fan checked. Temperatures are watched under load.</dd></div>
+      <div><dt>Disc drive</dt><dd>On disc editions: reads discs and ejects cleanly.</dd></div>
+      <div><dt>Controller</dt><dd>When one is included: buttons, triggers and sticks, including drift.</dd></div>
+      <div><dt>Storage</dt><dd>Installs and runs games from the internal drive without errors.</dd></div>
+      <div><dt>Long run</dt><dd>A long session with a real game before it's listed.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="sec" id="disc-vs-digital">
+  <div class="wrap">
+    <div class="head">
+      <h2>Disc or Digital?</h2>
+      <p class="lede">If you buy used games, or already own PS4 and PS5 discs, get the disc edition. Discs can be resold and are often cheaper used. The Digital Edition costs less up front, but every game comes from the PlayStation Store. Newer slim models can take Sony's add-on disc drive later; the original model can't. Each listing says which one it is.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec wash" id="faq">
+  <div class="wrap">
+    <div class="head"><h2>Questions</h2></div>
+    <div class="faq">
+      {%- for f in faq %}
+      <details><summary>{{ f.q }}</summary><div><p>{{ f.a | safe }}</p></div></details>
+      {%- endfor %}
+    </div>
+    <p class="small sale-foot">Something else? Call or text <a href="tel:{{ site.phone | tel }}">{{ site.phone }}</a>. <a href="for-sale.html">See everything for sale</a>.</p>
+  </div>
+</section>
+
+{% include "sale-dialogs.njk" %}
