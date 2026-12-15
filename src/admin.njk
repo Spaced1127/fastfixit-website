@@ -123,10 +123,16 @@
         <span class="label" id="sale-photos-label">Photos</span>
         <span class="hint" data-sale-photo-hint>Up to 8. The first photo is the cover.</span>
         <ul class="sale-grid" data-sale-grid aria-labelledby="sale-photos-label"></ul>
-        <label class="btn btn-line sale-pick" data-sale-pick>
-          <input class="sr" type="file" accept="image/*" multiple capture="environment" data-sale-file>
-          <span>Take or add photos</span>
-        </label>
+        <div class="sale-pick-row" data-sale-pick>
+          <label class="btn btn-line sale-pick">
+            <input class="sr" type="file" accept="image/*" multiple data-sale-file>
+            <span>Choose from library</span>
+          </label>
+          <label class="btn btn-line sale-pick">
+            <input class="sr" type="file" accept="image/*" capture="environment" data-sale-file>
+            <span>Take photo</span>
+          </label>
+        </div>
         <p class="sale-progress" data-sale-progress role="status" aria-live="polite"></p>
       </div>
 

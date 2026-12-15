@@ -112,5 +112,7 @@ code { font-size: .875em; background: var(--wash); padding: 1px 5px; border-radi
 .sale-tile__btn:disabled { opacity: .5; cursor: default; }
 .field .sale-pick { display: flex; width: 100%; margin: 0; position: relative; font-size: 1rem; color: var(--ink); }
 .sale-pick:focus-within { outline: 3px solid var(--mat); outline-offset: 2px; }
+.sale-pick-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+.sale-pick-row[hidden] { display: none; }
 .sale-progress { margin: 8px 0 0; font-size: .9375rem; color: var(--muted); }
 .sale-progress:empty { display: none; }

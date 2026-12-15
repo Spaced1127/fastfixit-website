@@ -49,7 +49,7 @@
     form: $("[data-sale-form]"),
     formTitle: $("[data-sale-form-title]"),
     grid: $("[data-sale-grid]"),
-    file: $("[data-sale-file]"),
+    files: Array.prototype.slice.call(document.querySelectorAll("[data-sale-file]")),
     pick: $("[data-sale-pick]"),
     photoHint: $("[data-sale-photo-hint]"),
     progress: $("[data-sale-progress]"),
@@ -557,7 +557,7 @@
     var n = entries.length;
     var full = n >= MAX_PHOTOS;
     el.pick.hidden = full || state.busy;
-    el.file.disabled = full || state.busy;
+    el.files.forEach(function (input) { input.disabled = full || state.busy; });
     el.photoHint.textContent = full
       ? "8 of 8 photos. Remove one to add another."
       : (n ? n + " of 8 photos. The first is the cover." : "Up to 8. The first photo is the cover.") +
@@ -626,9 +626,11 @@
     el.pick.hidden = on || photoCount() >= MAX_PHOTOS;
   }
 
-  el.file.addEventListener("change", function () {
-    var files = Array.prototype.slice.call(el.file.files || []);
-    el.file.value = "";
+  el.files.forEach(function (input) { input.addEventListener("change", onPhotosPicked); });
+  function onPhotosPicked() {
+    var input = this;
+    var files = Array.prototype.slice.call(input.files || []);
+    input.value = "";
     if (!files.length || state.busy) return;
     setFormError("");
     var room = MAX_PHOTOS - photoCount();
@@ -645,7 +647,7 @@
     uploadAll(state.editing, files).then(function (failures) {
       if (note) setFormError((failures ? failures + " " : "") + note);
     });
-  });
+  }
 
   /* Upload files one at a time. Resolves with an error message (or "") */
   function uploadAll(item, files) {
