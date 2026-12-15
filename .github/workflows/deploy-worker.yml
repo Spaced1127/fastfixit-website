@@ -1,0 +1,47 @@
+# Updates the repair-form / For sale backend on Cloudflare.
+# Runs by itself when anything in worker/ changes on main, or by hand:
+# GitHub repo → Actions → "Deploy backend" → Run workflow.
+#
+# Needs two repository secrets (Settings → Secrets and variables → Actions):
+#   CLOUDFLARE_API_TOKEN   – "Edit Cloudflare Workers" token + D1 Edit
+#   CLOUDFLARE_ACCOUNT_ID  – your Cloudflare account ID
+# Your other secrets (ADMIN_TOKEN, RESEND_API_KEY, ...) stay in Cloudflare
+# and are not touched.
+name: Deploy backend
+
+on:
+  push:
+    branches: [main]
+    paths: ["worker/**"]
+  workflow_dispatch:
+
+concurrency:
+  group: worker
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: worker
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Database updates. Each file only creates things that don't exist yet,
+      # so running them again is harmless. Add new migration files here.
+      - name: Update database tables
+        run: |
+          for f in migrations/004-rate-limit.sql migrations/005-inventory.sql; do
+            echo "Applying $f"
+            npx --yes wrangler@4 d1 execute fastfixit-requests --remote --file="$f"
+          done
+
+      - name: Deploy worker
+        run: npx --yes wrangler@4 deploy

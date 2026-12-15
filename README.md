@@ -82,6 +82,8 @@ npx wrangler deploy
 
 If the new table is missing, the form keeps working without the limit.
 
+**Automatic backend updates:** `.github/workflows/deploy-worker.yml` runs these same steps on GitHub whenever something in `worker/` changes on `main` (or by hand from the **Actions** tab → **Deploy backend** → **Run workflow**). It needs two repository secrets, `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` (Settings → Secrets and variables → Actions).
+
 Secrets (`ADMIN_TOKEN`, `RESEND_API_KEY`, `TURNSTILE_SECRET`, `TRACKER_INTAKE_TOKEN`) are set with `npx wrangler secret put NAME` and are never stored in this repo.
 
 ## Consoles for sale
