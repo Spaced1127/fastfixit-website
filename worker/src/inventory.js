@@ -131,7 +131,7 @@ async function createHold(request, env, cors, url, h) {
   if (phone && phone.replace(/\D/g, "").length < 7) return h.json({ ok: false, error: "That phone number looks too short." }, 400, cors);
 
   if (await h.rateLimited(env, request.headers.get("CF-Connecting-IP") || "", email.toLowerCase())) {
-    return h.json({ ok: false, error: "Too many requests from this connection. Please wait an hour, or call or text the shop." }, 429, cors);
+    return h.json({ ok: false, error: "Too many requests from this connection. Please wait an hour, or text or email the shop." }, 429, cors);
   }
 
   if (env.TURNSTILE_SECRET) {

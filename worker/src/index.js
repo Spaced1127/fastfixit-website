@@ -6,6 +6,8 @@
  * PATCH /admin/requests/:ref protected status update
  * GET  /health
  * /inventory, /admin/inventory, /admin/holds — for-sale listings (see INVENTORY_API.md)
+ * /posts, /admin/posts — Guides (blog) posts and images (see GUIDES_API.md)
+ * /prices, /admin/prices, /quotes/*, /admin/quotes — price list and written quotes (see QUOTES_API.md)
  *
  * Storage: Cloudflare D1 when the DB binding is present. Email through
  * Resend when the email variables are present. The form still works with
@@ -13,6 +15,8 @@
  */
 
 import { handleInventory } from "./inventory.js";
+import { handlePosts } from "./posts.js";
+import { handleQuotes } from "./quotes.js";
 
 const MAX_BODY_BYTES = 12 * 1024 * 1024;
 const MAX_PHOTOS = 3;
@@ -57,10 +61,21 @@ export default {
       );
     }
 
+    if (url.pathname === "/prices" || url.pathname === "/admin/prices" || url.pathname.startsWith("/quotes/") ||
+        url.pathname === "/admin/quotes" || url.pathname.startsWith("/admin/quotes/")) {
+      return handleQuotes(request, env, cors, url, {
+        json, requireAdmin, rateLimited, resend, escapeHtml, clean, clip, headerSafe, originAllowed
+      });
+    }
+
     if (url.pathname.startsWith("/inventory") || url.pathname.startsWith("/admin/inventory") || url.pathname.startsWith("/admin/holds/")) {
       return handleInventory(request, env, cors, url, {
         json, requireAdmin, rateLimited, verifyTurnstile, resend, escapeHtml, clean, clip, headerSafe, originAllowed
       });
+    }
+
+    if (url.pathname === "/posts" || url.pathname.startsWith("/posts/") || url.pathname === "/admin/posts" || url.pathname.startsWith("/admin/posts/")) {
+      return handlePosts(request, env, cors, url, { json, requireAdmin, clean, clip });
     }
 
     if (url.pathname === "/admin/requests") {
@@ -144,7 +159,7 @@ export default {
     // flood the inbox or send junk auto-replies. Needs the D1 database.
     const limited = await rateLimited(env, request.headers.get("CF-Connecting-IP") || "", clean(body.email).toLowerCase());
     if (limited) {
-      return json({ ok: false, error: "Too many requests from this connection. Please wait an hour, or call or text the shop." }, 429, cors);
+      return json({ ok: false, error: "Too many requests from this connection. Please wait an hour, or text or email the shop." }, 429, cors);
     }
 
     if (env.TURNSTILE_SECRET) {
@@ -557,7 +572,7 @@ function corsHeaders(request, env) {
   const allowed = allowedOrigins(env);
   const origin = request.headers.get("Origin") || "";
   const headers = new Headers({
-    "Access-Control-Allow-Methods": "GET, POST, PATCH, DELETE, OPTIONS",
+    "Access-Control-Allow-Methods": "GET, POST, PUT, PATCH, DELETE, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type, Authorization",
     "Access-Control-Max-Age": "86400",
     "Cache-Control": "no-store",
