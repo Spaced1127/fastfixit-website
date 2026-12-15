@@ -47,3 +47,5 @@ response is `{ "ok": true, ... }` or `{ "ok": false, "error": "Message a person 
 | PATCH | `/admin/holds/:reference` | `{ status: "done" }` | `{ ok }` |
 
 Errors use 400 (bad input), 401 (token), 404, 409, 413, 429, 500.
+
+Deployed automatically by Cloudflare Workers Builds from `main` (folder `worker/`).
