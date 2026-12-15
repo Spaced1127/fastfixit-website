@@ -6,7 +6,7 @@
   title: "Console & Controller Repair in Kinston, NC | FastFixIt Electronics",
   ogTitle: "FastFixIt Electronics: a repair bench, not a storefront",
   description: "Board-level console, controller and computer repair in Kinston, NC. HDMI ports from $100, stick drift from $40. Free diagnosis and a 90-day warranty.",
-  scripts: ["data.js", "estimator.js"],
+  scripts: ["data.js", "prices.js", "estimator.js"],
   faq: [
     { q: "Why are your prices lower than other shops?", a: "There's no shop lease, no showroom and no counter staff. It's one bench in Kinston, by appointment. The microscope, rework station, testing and 90-day warranty are the same. The building just isn't in the price." },
     { q: "Do you charge to look at it?", a: "No. Diagnosis is free. If I can't find the fault, you still get a written explanation and pay nothing." },
@@ -86,6 +86,7 @@
           <div class="price-row"><dt>Starting price</dt><dd data-ticket-price>—</dd></div>
         </dl>
         <a class="btn" href="request.html#request-form" data-ticket-cta>Start a repair</a>
+        <p class="fine" style="margin-top:4px"><a href="estimate.html" style="color:var(--mat-2);display:inline-block;padding:12px 0 2px;font-size:.9375rem;font-weight:600">More than one problem? Build a full estimate</a></p>
         <p class="fine">Diagnosis is free. You approve a written quote before any work starts.</p>
       </aside>
     </div>
@@ -217,8 +218,8 @@
     <div>
       <h2>Tell me what's broken</h2>
       <p class="lede">Send the device, the symptom and a photo if you have one. I reply within one business day.</p>
-      <p class="small" style="margin:0">Call or text</p>
-      <a class="big-phone" href="tel:{{ site.phone | tel }}">{{ site.phone }}</a>
+      <p class="small" style="margin:0">Text me (I'm usually at the bench, so texts get the fastest reply)</p>
+      <a class="big-phone" href="sms:{{ site.phone | tel }}">{{ site.phone }}</a>
       <div class="actions"><a class="btn" href="request.html">Start a repair</a></div>
     </div>
     <dl class="contact-list">

@@ -116,4 +116,11 @@
   renderDevices();
   renderFaults();
   update();
+
+  // Prices saved in the admin may arrive a moment later (prices.js).
+  if (window.FFI_PRICES_READY) {
+    window.FFI_PRICES_READY.then(function (changed) {
+      if (changed && state.fault) update();
+    });
+  }
 })();

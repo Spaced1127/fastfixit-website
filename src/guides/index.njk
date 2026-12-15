@@ -1,0 +1,55 @@
+---js
+{
+  layout: "base.njk",
+  permalink: "/guides/index.html",
+  canonical: "/guides/",
+  baseHref: "/",
+  title: "Repair Guides & Tips | FastFixIt Electronics",
+  ogTitle: "Repair guides and tips from the FastFixIt bench",
+  description: "Plain-English console and controller repair guides from a one-person repair bench in Kinston, NC: warning signs, what a repair involves, and what's worth fixing.",
+  nav: "guides",
+  styles: ["pages/guides.css"],
+  eleventyComputed: {
+    schema: (data) => {
+      const url = data.site.url;
+      return [
+        { "@type": "BreadcrumbList", itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: url + "/" },
+          { "@type": "ListItem", position: 2, name: "Guides", item: url + "/guides/" }
+        ] },
+        { "@type": "Blog", "@id": url + "/guides/#blog", name: "FastFixIt repair guides", url: url + "/guides/",
+          publisher: { "@id": url + "/#business" },
+          blogPost: (data.guides || []).map((p) => ({ "@type": "BlogPosting", headline: p.title, url: url + "/guides/" + p.slug + ".html" })) }
+      ];
+    }
+  }
+}
+---
+<section class="page-head">
+  <div class="wrap">
+    <p class="crumbs"><a href="./">Home</a> › Guides</p>
+    <h1>Repair guides and tips.</h1>
+    <p class="lede">What I see on the bench, written up in plain English: the warning signs, what a repair actually involves, and when it's worth fixing.</p>
+  </div>
+</section>
+
+<section class="sec g-list">
+  <div class="wrap">
+    {%- if guides.length %}
+    <div class="g-grid">
+      {%- for g in guides %}
+      {% include "guide-card.njk" %}
+      {%- endfor %}
+    </div>
+    {%- else %}
+    <div class="g-empty">
+      <h2>Guides are on the way.</h2>
+      <p>In the meantime, see what I fix and what it costs, or tell me what's wrong with yours.</p>
+      <div class="actions">
+        <a class="btn" href="request.html">Start a repair</a>
+        <a class="btn btn-line" href="services.html">Services &amp; prices</a>
+      </div>
+    </div>
+    {%- endif %}
+  </div>
+</section>

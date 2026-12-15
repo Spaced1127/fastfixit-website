@@ -275,6 +275,41 @@ window.FFI_DATA = {
       ]
     }
   ],
+  /* ----------------------------------------------------------------
+     Add-ons for the estimate builder (estimate.html)
+     ----------------------------------------------------------------
+     HOW TO EDIT PRICES: change `from` to a whole-dollar starting price,
+     e.g.  "from": 25,   Leave it as  null  to show "Quoted after
+     diagnosis" (or the `quoted` wording, if one is set).
+     Add  "partsExtra": true  to show "+ parts" after the price.
+     `devices` is a list of device ids from above ("console",
+     "controller", "handheld", "computer", "other"), or "all".
+     `note` is the small line under the add-on's name.
+     ---------------------------------------------------------------- */
+  "addons": [
+    {
+      "id": "thermal",
+      "label": "Cleaning & thermal service",
+      "from": null,
+      "devices": ["console", "handheld", "computer"],
+      "note": "Dust out, fresh thermal paste or pads, and a fan check."
+    },
+    {
+      "id": "hall-effect",
+      "label": "Hall-effect stick upgrade",
+      "from": null,
+      "devices": ["controller", "handheld"],
+      "note": "Magnetic sticks that don't wear the way stock ones do, on models that take them."
+    },
+    {
+      "id": "return-shipping",
+      "label": "Mail-in return shipping",
+      "from": null,
+      "quoted": "Quoted when it ships",
+      "devices": "all",
+      "note": "Only if you mail it in. Quoted when it ships."
+    }
+  ],
   "categories": [
     {
       "id": "power",

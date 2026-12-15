@@ -34,7 +34,7 @@
         <style>#repair-form { display: none; }</style>
         <div class="alert">
           <p>This form needs JavaScript.</p>
-          <p>Email <a href="mailto:{{ site.email }}">{{ site.email }}</a> or call or text <a href="tel:{{ site.phone | tel }}">{{ site.phone }}</a> with the device, the fault and your contact details.</p>
+          <p>Email <a href="mailto:{{ site.email }}">{{ site.email }}</a> or text <a href="sms:{{ site.phone | tel }}">{{ site.phone }}</a> with the device, the fault and your contact details.</p>
         </div>
       </noscript>
 
@@ -257,7 +257,6 @@
             <div class="choices-row req-3" role="radiogroup" aria-labelledby="contact-label">
               <label class="choice" for="contact-email"><input type="radio" id="contact-email" name="contactMethod" value="Email" checked> Email</label>
               <label class="choice" for="contact-text"><input type="radio" id="contact-text" name="contactMethod" value="Text"> Text</label>
-              <label class="choice" for="contact-call"><input type="radio" id="contact-call" name="contactMethod" value="Call"> Call</label>
             </div>
           </div>
 
@@ -313,7 +312,7 @@
         </ul>
       </div>
 
-      <p class="small">Rather talk? Call or text <a href="tel:{{ site.phone | tel }}">{{ site.phone }}</a>, or email <a href="mailto:{{ site.email }}">{{ site.email }}</a>. {{ site.hours }}.</p>
+      <p class="small">Rather text? Text <a href="sms:{{ site.phone | tel }}">{{ site.phone }}</a>, or email <a href="mailto:{{ site.email }}">{{ site.email }}</a>. {{ site.hours }}.</p>
     </aside>
   </div>
 </section>

@@ -106,6 +106,18 @@ npx wrangler deploy
 
 Put your eBay store link in `ebayStoreUrl` in `site.json` to show "More on my eBay store". API details: `worker/INVENTORY_API.md`.
 
+## Guides
+
+The **Guides** section (`/guides/`) is your blog: repair tips, warning signs, repair stories. Each guide is built into a real page so Google can find it.
+
+- **To post:** open `admin.html`, write the guide (Markdown: `## Heading`, `- list`, `**bold**`, photos), then press **Publish**.
+- **When it shows up:** GitHub rebuilds the site every 30 minutes, so a published guide is live within about 30 minutes. Editing or unpublishing works the same way.
+- **To publish right now:** on GitHub, open the repo → **Actions** → **Deploy site** → **Run workflow**. It's live in about a minute.
+
+If the backend is down when GitHub rebuilds, that rebuild stops and the site that's already live stays as it is. Nothing disappears.
+
+The pages are `src/guides/index.njk` (the list) and `src/guides/post.njk` (one guide). API details: `worker/GUIDES_API.md`.
+
 ## Private pages
 
 - `admin.html`: your repair request inbox and For sale manager. Paste your `ADMIN_TOKEN` to open it.

@@ -55,7 +55,7 @@
       <p>This site doesn't run advertising trackers. If Cloudflare Web Analytics is turned on, it reports total page views without cookies or cross-site tracking. The spam check may set a cookie to tell a real visitor from a bot, and it's only used when you submit the form.</p>
 
       <h2>Your choices</h2>
-      <p>You can ask what I hold about you, ask me to correct it, or ask me to delete it. Email <a href="mailto:{{ site.email }}">{{ site.email }}</a> or call <a href="tel:{{ site.phone | tel }}">{{ site.phone }}</a>. I may need to keep a repair record for warranty or tax reasons, and I'll tell you if that applies.</p>
+      <p>You can ask what I hold about you, ask me to correct it, or ask me to delete it. Email <a href="mailto:{{ site.email }}">{{ site.email }}</a> or text <a href="sms:{{ site.phone | tel }}">{{ site.phone }}</a>. I may need to keep a repair record for warranty or tax reasons, and I'll tell you if that applies.</p>
 
       <h2>Security</h2>
       <p>The form is sent over HTTPS. Access to the shop inbox and repair records is limited to the people who need it. No system is perfect: if you're worried about a specific document, tell me before you send it.</p>
@@ -74,7 +74,7 @@
     </div>
     <dl class="contact-list">
       <div><dt>Email</dt><dd><a href="mailto:{{ site.email }}">{{ site.email }}</a></dd></div>
-      <div><dt>Call or text</dt><dd><a href="tel:{{ site.phone | tel }}">{{ site.phone }}</a></dd></div>
+      <div><dt>Text</dt><dd><a href="sms:{{ site.phone | tel }}">{{ site.phone }}</a></dd></div>
       <div><dt>Shop</dt><dd>{{ site.city }}, {{ site.region }}. No storefront; drop-off by appointment.</dd></div>
     </dl>
   </div>

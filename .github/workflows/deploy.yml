@@ -6,6 +6,12 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Guides are written in admin and saved on the backend, not in this repo,
+  # so nothing gets pushed when you publish one. Rebuilding every 30 minutes
+  # picks up newly published guides. If the backend can't be reached, the
+  # build stops and the site that's already live stays up unchanged.
+  schedule:
+    - cron: "*/30 * * * *"
 
 permissions:
   contents: read

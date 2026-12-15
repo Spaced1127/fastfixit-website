@@ -1,0 +1,131 @@
+---js
+{
+  layout: "base.njk",
+  permalink: "/quote.html",
+  title: "Your repair quote | FastFixIt Electronics",
+  description: "Your written repair quote from FastFixIt Electronics.",
+  noindex: true,
+  bare: true,
+  eleventyExcludeFromCollections: true,
+  scripts: ["quote-view.js"],
+  styles: ["pages/quote.css"]
+}
+---
+<div class="wrap qv" data-qv data-phone="{{ site.phone | tel }}" data-phone-label="{{ site.phone }}" data-email="{{ site.email }}">
+  <header class="qv-top">
+    <a class="qv-brand" href="./" aria-label="{{ site.name }} home">
+      <img src="assets/brand/badge-96.png" width="44" height="44" alt="">
+      <span><strong>{{ site.name }}</strong><small>{{ site.city }}, {{ site.region }} · Text {{ site.phone }} · {{ site.email }}</small></span>
+    </a>
+  </header>
+
+  <div class="qv-state" data-qv-loading role="status" aria-live="polite">
+    <p class="qv-big">Loading your quote…</p>
+  </div>
+
+  <div class="qv-state" data-qv-missing hidden>
+    <h1>I can't find that quote</h1>
+    <p>The link may be incomplete, or the quote was replaced. Text me and I'll send a fresh link.</p>
+    <div class="qv-contact" data-qv-contact></div>
+  </div>
+
+  <div class="qv-state" data-qv-error hidden role="alert">
+    <h1>Couldn't load your quote</h1>
+    <p data-qv-error-text>Check your connection and try again.</p>
+    <div class="qv-btnrow">
+      <button class="btn" type="button" data-qv-retry>Try again</button>
+    </div>
+  </div>
+
+  <article class="qv-doc" data-qv-doc hidden aria-labelledby="qv-title">
+    <div class="qv-head">
+      <div>
+        <p class="qv-kicker">Repair quote</p>
+        <h1 id="qv-title" data-qv-number></h1>
+        <p class="qv-date" data-qv-date></p>
+      </div>
+      <span class="qv-status" data-qv-status hidden></span>
+    </div>
+
+    <div class="qv-banner" data-qv-banner hidden role="status"></div>
+
+    <dl class="qv-meta">
+      <div><dt>For</dt><dd data-qv-customer></dd></div>
+      <div data-qv-device-row><dt>Device</dt><dd data-qv-device></dd></div>
+      <div data-qv-serial-row hidden><dt>Serial</dt><dd data-qv-serial></dd></div>
+    </dl>
+
+    <section class="qv-sec" data-qv-findings-sec hidden>
+      <h2>What I found</h2>
+      <p class="qv-pre" data-qv-findings></p>
+    </section>
+
+    <section class="qv-sec">
+      <h2>The work</h2>
+      <table class="qv-table">
+        <thead><tr><th scope="col">Item</th><th scope="col" class="qv-num">Qty</th><th scope="col" class="qv-num">Price</th><th scope="col" class="qv-num">Amount</th></tr></thead>
+        <tbody data-qv-items></tbody>
+        <tfoot data-qv-totals></tfoot>
+      </table>
+    </section>
+
+    <dl class="qv-terms">
+      <div data-qv-turn-row><dt>Turnaround</dt><dd data-qv-turn></dd></div>
+      <div><dt>Warranty</dt><dd data-qv-warranty></dd></div>
+      <div data-qv-valid-row><dt>Valid until</dt><dd data-qv-valid></dd></div>
+    </dl>
+
+    <section class="qv-sec" data-qv-notes-sec hidden>
+      <h2>Notes</h2>
+      <p class="qv-pre" data-qv-notes></p>
+    </section>
+
+    <section class="qv-answer" data-qv-answer hidden aria-labelledby="qv-answer-h">
+      <h2 id="qv-answer-h">Your answer</h2>
+      <p class="muted">Tap one. I'll get a message right away.</p>
+
+      <div data-qv-choose>
+        <div class="qv-btnrow qv-btnrow--big">
+          <button class="btn qv-approve" type="button" data-qv-approve>Approve</button>
+          <button class="btn btn-line qv-decline" type="button" data-qv-decline>Decline</button>
+        </div>
+      </div>
+
+      <div class="qv-confirm" data-qv-confirm-approve hidden>
+        <p class="qv-big" data-qv-confirm-text tabindex="-1"></p>
+        <p class="muted">That tells me to go ahead with the repair at this price.</p>
+        <div class="qv-btnrow qv-btnrow--big">
+          <button class="btn qv-approve" type="button" data-qv-approve-yes>Yes, approve</button>
+          <button class="btn btn-line" type="button" data-qv-back>Go back</button>
+        </div>
+      </div>
+
+      <div class="qv-confirm" data-qv-confirm-decline hidden>
+        <div class="field">
+          <label for="qv-note">Anything you want me to know? <span class="muted">(optional)</span></label>
+          <textarea id="qv-note" maxlength="500" rows="3" placeholder="Too pricey right now, send it back, etc."></textarea>
+        </div>
+        <div class="qv-btnrow qv-btnrow--big">
+          <button class="btn" type="button" data-qv-decline-yes>Decline quote</button>
+          <button class="btn btn-line" type="button" data-qv-back>Go back</button>
+        </div>
+      </div>
+
+      <div class="alert qv-err" data-qv-answer-err hidden role="alert"></div>
+    </section>
+
+    <section class="qv-done success" data-qv-done hidden tabindex="-1">
+      <h2 data-qv-done-title></h2>
+      <p data-qv-done-text></p>
+      <p class="qv-pre muted" data-qv-done-note hidden></p>
+    </section>
+
+    <div class="qv-foot">
+      <div class="qv-btnrow">
+        <button class="btn btn-line btn--sm" type="button" data-qv-print>Save or print</button>
+      </div>
+      <p class="muted">Questions? <span data-qv-contact-inline></span></p>
+      <p class="qv-print-only">{{ site.name }} · {{ site.city }}, {{ site.region }} · Text {{ site.phone }} · {{ site.email }} · {{ site.url | replace("https://", "") }}</p>
+    </div>
+  </article>
+</div>

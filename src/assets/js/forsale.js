@@ -502,10 +502,10 @@
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errs.email = "Enter an email like name@example.com.";
     if (!phone && !email) {
       errs.phone = "Enter a phone number or an email so I can reach you.";
-    } else if ((contact === "text" || contact === "call") && !phone && !errs.phone) {
+    } else if ((contact === "text") && !phone && !errs.phone) {
       errs.phone = "Enter a phone number, or choose email.";
     } else if (contact === "email" && !email && !errs.email) {
-      errs.email = "Enter an email, or choose text or call.";
+      errs.email = "Enter an email, or choose text.";
     }
     ["name", "phone", "email"].forEach(function (k) { fieldError(k, errs[k]); });
     return Object.keys(errs).map(function (k) { return errs[k]; });

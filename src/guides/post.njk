@@ -1,0 +1,89 @@
+---js
+{
+  layout: "base.njk",
+  pagination: { data: "guides", size: 1, alias: "post", addAllPagesToCollections: true },
+  permalink: (data) => `/guides/${data.post.slug}.html`,
+  baseHref: "/",
+  nav: "guides",
+  styles: ["pages/guides.css"],
+  eleventyComputed: {
+    title: (data) => `${data.post.title} | FastFixIt`,
+    ogTitle: (data) => data.post.title,
+    description: (data) => data.post.summary || `${data.post.title}. A repair guide from ${data.site.name} in ${data.site.city}, ${data.site.region}.`,
+    more: (data) => (data.guides || []).filter((p) => p.slug !== data.post.slug).slice(0, 3),
+    schema: (data) => {
+      const url = data.site.url, p = data.post;
+      const link = `${url}/guides/${p.slug}.html`;
+      const iso = (v) => { const d = new Date(v); return isNaN(d) ? undefined : d.toISOString(); };
+      const published = iso(p.publishedAt || p.createdAt);
+      return [
+        { "@type": "BlogPosting",
+          "@id": link + "#post",
+          mainEntityOfPage: link,
+          url: link,
+          headline: p.title,
+          description: p.summary || undefined,
+          articleSection: p.category || undefined,
+          datePublished: published,
+          dateModified: iso(p.updatedAt) || published,
+          image: p.cover || undefined,
+          author: { "@type": "Person", name: data.site.owner },
+          publisher: { "@id": url + "/#business" } },
+        { "@type": "BreadcrumbList", itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: url + "/" },
+          { "@type": "ListItem", position: 2, name: "Guides", item: url + "/guides/" },
+          { "@type": "ListItem", position: 3, name: p.title, item: link }
+        ] }
+      ];
+    }
+  }
+}
+---
+{%- set d = post.publishedAt or post.createdAt %}
+<article class="g-post">
+  <header class="page-head g-head">
+    <div class="wrap">
+      <p class="crumbs"><a href="./">Home</a> › <a href="guides/">Guides</a> › <span>{{ post.title }}</span></p>
+      <h1>{{ post.title }}</h1>
+      <p class="g-meta">
+        {%- if d %}<time datetime="{{ d | isoDate }}">{{ d | niceDate }}</time>{% endif %}
+        {%- if d and post.category %} · {% endif %}
+        {%- if post.category %}<span>{{ post.category }}</span>{% endif %}
+      </p>
+    </div>
+  </header>
+
+  <div class="wrap">
+    {%- if post.cover %}
+    <img class="g-hero" src="{{ post.cover }}" alt="" width="1600" height="1000" fetchpriority="high" decoding="async">
+    {%- endif %}
+    <div class="prose g-body">
+{{ post.body | md | safe }}
+    </div>
+  </div>
+</article>
+
+<section class="sec mat g-cta">
+  <div class="wrap">
+    <h2>Need it fixed?</h2>
+    <p class="lede">Free diagnosis, a written quote before any work, and a {{ site.times.warrantyDays }}-day warranty. One bench in {{ site.city }}, or mail it in.</p>
+    <div class="actions">
+      <a class="btn btn-white" href="request.html">Start a repair</a>
+      <a class="btn g-btn-text" href="sms:{{ site.phone | tel }}">Text me</a>
+    </div>
+  </div>
+</section>
+
+{%- if more.length %}
+<section class="sec">
+  <div class="wrap">
+    <div class="head"><h2>More guides</h2></div>
+    <div class="g-grid">
+      {%- for g in more %}
+      {% include "guide-card.njk" %}
+      {%- endfor %}
+    </div>
+    <p class="small g-all"><a href="guides/">All guides</a></p>
+  </div>
+</section>
+{%- endif %}

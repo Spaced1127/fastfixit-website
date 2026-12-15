@@ -31,7 +31,7 @@
     <noscript>
       <style>.sale-js { display: none !important; }</style>
       <div class="note">
-        <p>The listings need JavaScript to load. Call or text <a href="tel:{{ site.phone | tel }}">{{ site.phone }}</a> and I'll tell you what I have.</p>
+        <p>The listings need JavaScript to load. Text <a href="sms:{{ site.phone | tel }}">{{ site.phone }}</a> and I'll tell you what I have.</p>
         {%- if site.ebayStoreUrl %}
         <p>You can also see <a href="{{ site.ebayStoreUrl }}" rel="noopener">my eBay store</a>.</p>
         {%- endif %}
@@ -55,7 +55,7 @@
       </div>
 
       <div class="alert sale-state" data-sale-error hidden>
-        <p><strong>Couldn't load the listings.</strong> Call or text <a href="tel:{{ site.phone | tel }}">{{ site.phone }}</a> and I'll tell you what I have.</p>
+        <p><strong>Couldn't load the listings.</strong> Text <a href="sms:{{ site.phone | tel }}">{{ site.phone }}</a> and I'll tell you what I have.</p>
         <p class="actions"><button class="btn btn-sm" type="button" data-sale-retry>Try again</button> <a class="btn btn-sm btn-line" href="sms:{{ site.phone | tel }}">Text me</a></p>
       </div>
     </div>
@@ -95,7 +95,7 @@
       <li><strong>See it in {{ site.city }}</strong><span>We set a pickup time in {{ site.city }}, and you look it over.</span></li>
       <li><strong>Pay at pickup</strong><span>You pay when you take it home, with the warranty in writing.</span></li>
     </ol>
-    <p class="small sale-foot">Questions? Call or text <a href="tel:{{ site.phone | tel }}">{{ site.phone }}</a>.{% if site.ebayStoreUrl %} More listings on my <a href="{{ site.ebayStoreUrl }}" rel="noopener">eBay store</a>.{% endif %}</p>
+    <p class="small sale-foot">Questions? Text <a href="sms:{{ site.phone | tel }}">{{ site.phone }}</a>.{% if site.ebayStoreUrl %} More listings on my <a href="{{ site.ebayStoreUrl }}" rel="noopener">eBay store</a>.{% endif %}</p>
   </div>
 </section>
 

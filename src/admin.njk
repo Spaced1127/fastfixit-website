@@ -3,10 +3,10 @@
   layout: "base.njk",
   permalink: "/admin.html",
   title: "Admin | FastFixIt Electronics",
-  description: "Private admin: repair requests and consoles for sale.",
+  description: "Private admin: repair requests, consoles for sale and guides.",
   noindex: true,
   bare: true,
-  scripts: ["admin.js", "admin-sale.js"],
+  scripts: ["admin.js", "admin-sale.js", "vendor/markdown-it.min.js", "admin-guides.js", "data.js", "admin-quotes.js", "admin-prices.js"],
   styles: ["pages/admin.css"]
 }
 ---
@@ -21,7 +21,7 @@
 
   <div class="adm-head">
     <h1>Admin</h1>
-    <p class="muted">Repair requests and consoles for sale. This page isn't linked from the public site.</p>
+    <p class="muted">Repair requests, consoles for sale and guides. This page isn't linked from the public site.</p>
   </div>
 
   <div class="alert" data-admin-alert hidden role="alert" tabindex="-1"></div>
@@ -41,6 +41,9 @@
     <div class="adm-tabs" role="tablist" aria-label="Admin sections">
       <button class="adm-tab" type="button" role="tab" id="tab-repairs" aria-controls="panel-repairs" aria-selected="true" data-tab="repairs">Repair requests</button>
       <button class="adm-tab" type="button" role="tab" id="tab-sale" aria-controls="panel-sale" aria-selected="false" tabindex="-1" data-tab="sale">For sale <span class="adm-tab__count" data-sale-count hidden></span></button>
+      <button class="adm-tab" type="button" role="tab" id="tab-guides" aria-controls="panel-guides" aria-selected="false" tabindex="-1" data-tab="guides">Guides</button>
+      <button class="adm-tab" type="button" role="tab" id="tab-quotes" aria-controls="panel-quotes" aria-selected="false" tabindex="-1" data-tab="quotes">Quotes <span class="adm-tab__count" data-q-count hidden></span></button>
+      <button class="adm-tab" type="button" role="tab" id="tab-prices" aria-controls="panel-prices" aria-selected="false" tabindex="-1" data-tab="prices">Prices</button>
     </div>
     <button class="btn btn-line btn--sm" type="button" data-admin-signout>Sign out</button>
   </div>
@@ -145,5 +148,235 @@
 
     <div class="adm-empty" data-sale-empty hidden>Nothing listed yet. Tap "Add a console" to post one.</div>
     <div class="sale-list" data-sale-list></div>
+  </section>
+
+  <section class="adm-panel" role="tabpanel" id="panel-guides" aria-labelledby="tab-guides" data-panel="guides" hidden>
+    <div class="sale-status" data-g-status role="status" aria-live="polite"></div>
+
+    <div class="g-restore note" data-g-newdraft hidden>
+      <p data-g-newdraft-text></p>
+      <div class="g-btnrow">
+        <button class="btn btn--sm" type="button" data-g-newdraft-restore>Open it</button>
+        <button class="btn btn-line btn--sm" type="button" data-g-newdraft-discard>Throw it away</button>
+      </div>
+    </div>
+
+    <div class="sale-toolbar" data-g-toolbar>
+      <button class="btn" type="button" data-g-new>New guide</button>
+      <button class="btn btn-line btn--sm" type="button" data-g-refresh>Refresh</button>
+    </div>
+
+    <form class="sale-form g-form" data-g-form hidden novalidate>
+      <h2 class="sale-h" data-g-form-title tabindex="-1">New guide</h2>
+
+      <div class="g-restore note" data-g-restore hidden>
+        <p data-g-restore-text></p>
+        <div class="g-btnrow">
+          <button class="btn btn--sm" type="button" data-g-restore-yes>Restore it</button>
+          <button class="btn btn-line btn--sm" type="button" data-g-restore-no>Throw it away</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="g-title">Title</label>
+        <input id="g-title" name="title" type="text" maxlength="140" required autocomplete="off" placeholder="5 signs your PS5 HDMI port is failing">
+      </div>
+      <div class="field">
+        <label for="g-category">Category</label>
+        <input id="g-category" name="category" type="text" maxlength="40" list="g-categories" autocomplete="off" placeholder="Guide">
+        <datalist id="g-categories"><option value="Guide"><option value="Repair story"><option value="News"></datalist>
+      </div>
+      <div class="field">
+        <label for="g-summary">Summary</label>
+        <span class="hint" id="g-summary-hint">One or two sentences. Shown on Google and on the guide card.</span>
+        <textarea id="g-summary" name="summary" maxlength="300" rows="3" aria-describedby="g-summary-hint g-summary-count"></textarea>
+        <span class="hint g-count" id="g-summary-count" data-g-summary-count aria-live="polite">0 / 300</span>
+      </div>
+      <div class="field">
+        <label for="g-slug">Link</label>
+        <input id="g-slug" name="slug" type="text" maxlength="80" autocomplete="off" autocapitalize="none" spellcheck="false" inputmode="url" aria-describedby="g-slug-url">
+        <span class="hint g-url" id="g-slug-url" data-g-url></span>
+        <p class="g-warn" data-g-slugwarn hidden role="alert"></p>
+      </div>
+
+      <div class="field g-cover">
+        <span class="label" id="g-cover-label">Cover photo</span>
+        <span class="hint">Shown on the guide card. Pick one of the photos in the guide, or add one.</span>
+        <div class="g-cover__now" data-g-cover-now></div>
+        <ul class="g-cover__choices" data-g-cover-choices aria-labelledby="g-cover-label"></ul>
+        <div class="sale-pick-row">
+          <label class="btn btn-line sale-pick">
+            <input class="sr" type="file" accept="image/*" data-g-cover-file>
+            <span>Add a cover photo</span>
+          </label>
+          <button class="btn btn-line" type="button" data-g-cover-remove>No cover</button>
+        </div>
+      </div>
+
+      <div class="field g-body">
+        <label for="g-body">Guide text</label>
+        <div class="g-tools" role="toolbar" aria-label="Formatting" aria-controls="g-body" data-g-tools>
+          <button class="g-tool" type="button" data-g-fmt="heading">Heading</button>
+          <button class="g-tool" type="button" data-g-fmt="bold"><b>Bold</b></button>
+          <button class="g-tool" type="button" data-g-fmt="list">List</button>
+          <button class="g-tool" type="button" data-g-fmt="link">Link</button>
+          <button class="g-tool g-tool--photo" type="button" data-g-photo-toggle aria-expanded="false" aria-controls="g-photo-menu">Photo</button>
+          <button class="g-tool g-tool--preview" type="button" data-g-preview-toggle aria-pressed="false">Preview</button>
+        </div>
+        <div class="g-photomenu sale-pick-row" id="g-photo-menu" data-g-photo-menu hidden>
+          <label class="btn btn-line sale-pick">
+            <input class="sr" type="file" accept="image/*" multiple data-g-photo-file>
+            <span>Choose from library</span>
+          </label>
+          <label class="btn btn-line sale-pick">
+            <input class="sr" type="file" accept="image/*" capture="environment" data-g-photo-file>
+            <span>Take photo</span>
+          </label>
+        </div>
+        <p class="sale-progress" data-g-progress role="status" aria-live="polite"></p>
+        <textarea id="g-body" name="body" maxlength="40000" rows="14" aria-describedby="g-body-hint" data-g-body></textarea>
+        <div class="g-preview" data-g-preview hidden tabindex="-1" aria-label="Preview"></div>
+        <span class="hint" id="g-body-hint">Blank line = new paragraph. ## at the start of a line = heading. - at the start = bullet point.</span>
+      </div>
+
+      <div class="g-done note" data-g-done hidden role="status">
+        <p data-g-done-text></p>
+        <a data-g-done-link href="#" target="_blank" rel="noopener"></a>
+      </div>
+      <div class="sale-formerr alert" data-g-formerr hidden role="alert"></div>
+
+      <div class="sale-formbtns g-formbtns">
+        <button class="btn" type="button" data-g-publish>Publish</button>
+        <button class="btn btn-line" type="button" data-g-save>Save draft</button>
+        <button class="btn btn-line" type="button" data-g-unpublish hidden>Unpublish</button>
+        <button class="btn btn-line" type="button" data-g-close>Close</button>
+        <button class="btn btn-line sale-danger" type="button" data-g-delete hidden>Delete</button>
+      </div>
+      <div class="sale-confirm" data-g-confirm hidden role="alertdialog" aria-labelledby="g-confirm-q">
+        <p id="g-confirm-q" tabindex="-1" data-g-confirm-q></p>
+        <div class="sale-item__actions">
+          <button class="btn btn--sm sale-danger-solid" type="button" data-g-confirm-yes>Yes, delete</button>
+          <button class="btn btn-line btn--sm" type="button" data-g-confirm-no>Keep it</button>
+        </div>
+      </div>
+    </form>
+
+    <div class="adm-empty" data-g-empty hidden>No guides yet. Tap "New guide" to write one.</div>
+    <div class="g-list" data-g-list></div>
+  </section>
+
+  <section class="adm-panel" role="tabpanel" id="panel-quotes" aria-labelledby="tab-quotes" data-panel="quotes" hidden>
+    <div class="sale-status" data-q-status role="status" aria-live="polite"></div>
+
+    <div class="sale-toolbar" data-q-toolbar>
+      <button class="btn" type="button" data-q-new>New quote</button>
+      <button class="btn btn-line btn--sm" type="button" data-q-refresh>Refresh</button>
+    </div>
+
+    <form class="sale-form q-form" data-q-form hidden novalidate>
+      <div class="q-formhead">
+        <h2 class="sale-h" data-q-form-title tabindex="-1">New quote</h2>
+        <span class="q-badge" data-q-form-badge hidden></span>
+      </div>
+
+      <div class="q-answer" data-q-answer hidden>
+        <p class="q-answer__title" data-q-answer-title></p>
+        <p class="q-answer__note" data-q-answer-note hidden></p>
+        <div class="sale-item__actions" data-q-answer-actions></div>
+      </div>
+
+      <div class="q-set" data-q-fields>
+        <h3 class="q-legend">Customer</h3>
+        <div class="field">
+          <label for="q-name">Name</label>
+          <input id="q-name" name="customerName" type="text" maxlength="120" required autocomplete="off">
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="q-phone">Phone (for texting)</label>
+            <input id="q-phone" name="customerPhone" type="tel" maxlength="60" autocomplete="off" inputmode="tel">
+          </div>
+          <div class="field">
+            <label for="q-email">Email</label>
+            <input id="q-email" name="customerEmail" type="email" maxlength="200" autocomplete="off">
+          </div>
+        </div>
+
+        <h3 class="q-legend q-legend--sub">Device</h3>
+        <div class="row2">
+          <div class="field">
+            <label for="q-device">Device</label>
+            <input id="q-device" name="device" type="text" maxlength="120" autocomplete="off" placeholder="PS5 Disc (CFI-1215A)">
+          </div>
+          <div class="field">
+            <label for="q-serial">Serial <span class="muted">(optional)</span></label>
+            <input id="q-serial" name="serial" type="text" maxlength="80" autocomplete="off">
+          </div>
+        </div>
+        <div class="field">
+          <label for="q-findings">What I found</label>
+          <textarea id="q-findings" name="findings" maxlength="2000" rows="3" placeholder="HDMI port pins bent. Board is otherwise fine."></textarea>
+        </div>
+
+        <h3 class="q-legend q-legend--sub" id="q-items-label">Line items</h3>
+        <div class="q-items" data-q-items aria-labelledby="q-items-label"></div>
+        <div class="q-additems">
+          <button class="btn btn-line btn--sm" type="button" data-q-additem>+ Add a line</button>
+          <div class="field q-quick">
+            <label class="sr" for="q-quick">Quick add from the price list</label>
+            <select id="q-quick" data-q-quick><option value="">Quick add from price list…</option></select>
+          </div>
+        </div>
+
+        <div class="q-grid">
+          <div class="field">
+            <label for="q-tax">Tax %</label>
+            <input id="q-tax" name="taxRate" type="text" inputmode="decimal" autocomplete="off" value="0">
+          </div>
+          <div class="field">
+            <label for="q-shipping">Return shipping $</label>
+            <input id="q-shipping" name="shipping" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" value="0">
+          </div>
+          <div class="field">
+            <label for="q-valid">Valid (days)</label>
+            <input id="q-valid" name="validDays" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" value="14">
+          </div>
+          <div class="field">
+            <label for="q-warranty">Warranty (days)</label>
+            <input id="q-warranty" name="warrantyDays" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" value="90">
+          </div>
+        </div>
+        <div class="field">
+          <label for="q-turnaround">Turnaround</label>
+          <input id="q-turnaround" name="turnaround" type="text" maxlength="80" autocomplete="off" list="q-turnarounds" value="2–5 business days">
+          <datalist id="q-turnarounds"><option value="Same day"><option value="1–2 business days"><option value="2–5 business days"><option value="1–2 weeks (waiting on a part)"></datalist>
+        </div>
+        <div class="field">
+          <label for="q-notes">Notes to the customer <span class="muted">(optional)</span></label>
+          <textarea id="q-notes" name="notes" maxlength="1000" rows="2"></textarea>
+        </div>
+      </div>
+
+      <dl class="q-totals" data-q-totals aria-live="polite"></dl>
+
+      <div class="sale-formerr alert" data-q-formerr hidden role="alert"></div>
+      <p class="q-sendnote muted" data-q-sendnote hidden></p>
+      <div class="q-btns" data-q-btns></div>
+    </form>
+
+    <div class="adm-empty" data-q-empty hidden>No quotes yet. Tap "New quote" to write one.</div>
+    <div class="sale-list" data-q-list></div>
+  </section>
+
+  <section class="adm-panel" role="tabpanel" id="panel-prices" aria-labelledby="tab-prices" data-panel="prices" hidden>
+    <p class="muted adm-panel__intro">The prices customers see on the site. Leave a price empty to show "Quoted after diagnosis". Changes go live within a minute, no rebuild.</p>
+    <div class="sale-status" data-p-status role="status" aria-live="polite" tabindex="-1"></div>
+    <form data-p-form novalidate>
+      <div class="p-groups" data-p-groups></div>
+      <div class="p-savebar">
+        <button class="btn" type="submit" data-p-save>Save prices</button>
+        <span class="p-dirty muted" data-p-dirty aria-live="polite"></span>
+      </div>
+    </form>
   </section>
 </div>

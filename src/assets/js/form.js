@@ -89,6 +89,16 @@
     }
   }
 
+  // ?estimate=<text> from the estimate builder (estimate.html):
+  // added to the end of the Details box so the customer can see and edit it.
+  function prefillEstimate() {
+    var text = (new URLSearchParams(window.location.search).get("estimate") || "").trim().slice(0, 1500);
+    var details = document.getElementById("faultDetails");
+    if (!text || !details) return;
+    var block = "Estimate from the website:\n" + text;
+    details.value = details.value.trim() ? details.value.replace(/\s+$/, "") + "\n\n" + block : block;
+  }
+
   /* ------------------------------------------------------------
      Validation
      ------------------------------------------------------------ */
@@ -524,7 +534,7 @@
   function mailtoFallback(summary) {
     var email = config.email && config.email.indexOf("[") === -1 ? config.email : "";
     if (!email) {
-      showFailure("The request form isn't connected yet. Please call or email the shop directly using the details in the contact section.");
+      showFailure("The request form isn't connected yet. Please text or email the shop directly using the details in the contact section.");
       return;
     }
     var lines = [
@@ -680,6 +690,7 @@
 
   form.addEventListener("submit", submit);
   prefill();
+  prefillEstimate();
   prefillSource();
   syncMailIn();
   initTurnstile();

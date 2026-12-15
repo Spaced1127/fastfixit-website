@@ -4,6 +4,9 @@
 import fs from "node:fs";
 import crypto from "node:crypto";
 import { imageSize } from "image-size";
+import markdownIt from "markdown-it";
+
+const siteUrl = JSON.parse(fs.readFileSync(new URL("./src/_data/site.json", import.meta.url))).url;
 
 export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
@@ -36,7 +39,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("json", (v) => JSON.stringify(v, null, 2));
   // Google structured data: the business (same on every page) + page extras
   eleventyConfig.addFilter("ldgraph", (business, extra) =>
-    JSON.stringify({ "@context": "https://schema.org", "@graph": [business].concat(extra || []) }));
+    JSON.stringify({ "@context": "https://schema.org", "@graph": [business].concat(extra || []) }).replace(/</g, "\\u003c"));
   // FAQ list [{q, a}] -> FAQPage schema, using the exact visible text
   const strip = (h) => String(h).replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
   eleventyConfig.addFilter("faqSchema", (list) => ({
@@ -67,6 +70,46 @@ export default function (eleventyConfig) {
     return `<img src="assets/img/${fallback.f}" srcset="${srcset}" sizes="${sizes}" width="${full.w}" height="${full.h}" alt="${esc(alt)}" ${load}${cls ? ` class="${cls}"` : ""}>`;
   });
   eleventyConfig.addFilter("year", () => new Date().getFullYear());
+
+  // Guides: {{ post.body | md | safe }} turns the Markdown written in admin
+  // into HTML. Raw HTML in a post is shown as text, never run.
+  const md = markdownIt({ html: false, linkify: true, typographer: true });
+  const rules = md.renderer.rules;
+  const self = (t, i, o, e, s) => s.renderToken(t, i, o);
+  // Photos load only when scrolled to, and sit in a wrapper that keeps them inside the column
+  const image = rules.image;
+  rules.image = (tokens, i, opts, env, s) => {
+    tokens[i].attrSet("loading", "lazy");
+    tokens[i].attrSet("decoding", "async");
+    return `<span class="md-img">${image(tokens, i, opts, env, s)}</span>`;
+  };
+  // Links to other sites open normally, with rel="noopener"
+  const linkOpen = rules.link_open || self;
+  rules.link_open = (tokens, i, opts, env, s) => {
+    const href = tokens[i].attrGet("href") || "";
+    if (/^https?:\/\//i.test(href) && !href.startsWith(siteUrl)) tokens[i].attrSet("rel", "noopener");
+    return linkOpen(tokens, i, opts, env, s);
+  };
+  // The page title is the only h1, so a "# Heading" in a post becomes an h2
+  rules.heading_open = (tokens, i, opts, env, s) => {
+    if (tokens[i].tag === "h1") tokens[i].tag = "h2";
+    return self(tokens, i, opts, env, s);
+  };
+  rules.heading_close = (tokens, i, opts, env, s) => {
+    if (tokens[i].tag === "h1") tokens[i].tag = "h2";
+    return self(tokens, i, opts, env, s);
+  };
+  // Wide tables scroll sideways on phones instead of stretching the page
+  rules.table_open = (tokens, i, opts, env, s) => `<div class="scroll">${self(tokens, i, opts, env, s)}`;
+  rules.table_close = (tokens, i, opts, env, s) => `${self(tokens, i, opts, env, s)}</div>`;
+  eleventyConfig.addFilter("md", (text) => md.render(String(text || "")));
+
+  // "2026-12-14T04:00:00Z" -> "Dec 13, 2026" (Kinston time) for people,
+  // and the full ISO time for Google.
+  const fmt = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "America/New_York" });
+  const toDate = (v) => { const d = new Date(v); return isNaN(d) ? null : d; };
+  eleventyConfig.addFilter("niceDate", (v) => { const d = toDate(v); return d ? fmt.format(d) : ""; });
+  eleventyConfig.addFilter("isoDate", (v) => { const d = toDate(v); return d ? d.toISOString() : ""; });
 
   return {
     dir: { input: "src", includes: "_includes", data: "_data", output: "_site" },

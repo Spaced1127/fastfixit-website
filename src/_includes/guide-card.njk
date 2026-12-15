@@ -1,0 +1,17 @@
+{#- One guide card. Expects `g` (a post). Used on /guides/ and under each guide. -#}
+<article class="g-card">
+  <a class="g-card-link" href="guides/{{ g.slug }}.html">
+    {%- if g.cover %}
+    <img class="g-cover" src="{{ g.cover }}" alt="" width="800" height="500" loading="lazy" decoding="async">
+    {%- else %}
+    <span class="g-cover g-cover-none" aria-hidden="true">{{ g.category or "Guide" }}</span>
+    {%- endif %}
+    <span class="g-card-body">
+      {%- if g.category %}<span class="g-cat">{{ g.category }}</span>{% endif %}
+      <h3>{{ g.title }}</h3>
+      {%- if g.summary %}<span class="g-sum">{{ g.summary }}</span>{% endif %}
+      {%- set d = g.publishedAt or g.createdAt %}
+      {%- if d %}<time datetime="{{ d | isoDate }}">{{ d | niceDate }}</time>{% endif %}
+    </span>
+  </a>
+</article>

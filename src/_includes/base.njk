@@ -50,14 +50,15 @@
       </a>
       <nav class="nav" id="nav" aria-label="Main">
         <a href="services.html"{% if nav == 'services' %} aria-current="page"{% endif %}>Services &amp; prices</a>
+        <a href="estimate.html"{% if nav == 'estimate' %} aria-current="page"{% endif %}>Estimate</a>
         <a href="for-sale.html"{% if nav == 'sale' %} aria-current="page"{% endif %}>For sale</a>
+        <a href="guides/"{% if nav == 'guides' %} aria-current="page"{% endif %}>Guides</a>
         <a href="mail-in.html"{% if nav == 'mail' %} aria-current="page"{% endif %}>Mail-in</a>
         <a href="about.html"{% if nav == 'about' %} aria-current="page"{% endif %}>About</a>
-        <a href="./#faq">FAQ</a>
-        <a class="nav-phone" href="tel:{{ site.phone | tel }}">Call or text {{ site.phone }}</a>
+        <a class="nav-phone" href="sms:{{ site.phone | tel }}">Text {{ site.phone }}</a>
       </nav>
       <div class="top-actions">
-        <a class="top-phone" href="tel:{{ site.phone | tel }}">{{ site.phone }}</a>
+        <a class="top-phone" href="sms:{{ site.phone | tel }}">Text {{ site.phone }}</a>
         <a class="btn btn-sm" href="request.html">Start a repair</a>
         <button class="menu" type="button" aria-expanded="false" aria-controls="nav" data-menu>Menu</button>
       </div>
@@ -83,6 +84,9 @@
             <li><a href="ps5-hdmi-repair-kinston.html">PS5 &amp; Xbox HDMI repair</a></li>
             <li><a href="switch-drift-repair-kinston.html">Switch &amp; controller drift</a></li>
             <li><a href="services.html">All services &amp; prices</a></li>
+            <li><a href="estimate.html">Build an estimate</a></li>
+            <li><a href="guides/">Repair guides</a></li>
+            <li><a href="./#faq">FAQ</a></li>
             <li><a href="mail-in.html">Mail-in repair</a></li>
             <li><a href="for-sale.html">Consoles for sale</a></li>
             <li><a href="ps5-for-sale-kinston.html">PS5 for sale in Kinston</a></li>
@@ -100,7 +104,7 @@
         <div>
           <h2>Contact</h2>
           <ul class="foot-contact">
-            <li><a href="tel:{{ site.phone | tel }}">{{ site.phone }}</a> <span>call or text</span></li>
+            <li><a href="sms:{{ site.phone | tel }}">{{ site.phone }}</a> <span>text only</span></li>
             <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
             <li>{{ site.hours }}</li>
             <li>Drop-off by appointment in {{ site.city }}, {{ site.region }}</li>

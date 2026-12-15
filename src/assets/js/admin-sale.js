@@ -32,10 +32,12 @@
   var signoutButton = $("[data-admin-signout]");
   var tabsBar = $("[data-admin-tabsbar]");
   var tabs = Array.prototype.slice.call(document.querySelectorAll("[role=tab][data-tab]"));
-  var panels = {
-    repairs: $("[data-panel=repairs]"),
-    sale: $("[data-panel=sale]")
-  };
+  // Every [data-panel] section is a tab panel, so other admin scripts
+  // (Quotes, Prices, Guides) only add markup and watch their panel's hidden attribute.
+  var panels = {};
+  Array.prototype.forEach.call(document.querySelectorAll("[data-panel]"), function (p) {
+    panels[p.getAttribute("data-panel")] = p;
+  });
   if (!tabsBar || !panels.sale) return;
 
   var el = {
@@ -298,9 +300,6 @@
       var actions = node("div", "sale-hold__actions");
       var phone = String(hold.phone || "").replace(/[^\d+]/g, "");
       if (phone) {
-        var call = node("a", "btn btn-line btn--sm", "Call");
-        call.href = "tel:" + phone;
-        actions.appendChild(call);
         var sms = node("a", "btn btn-line btn--sm", "Text");
         sms.href = "sms:" + phone;
         actions.appendChild(sms);

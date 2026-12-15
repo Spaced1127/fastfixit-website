@@ -100,7 +100,7 @@
     </div>
     <div class="actions">
       <a class="btn btn-white" href="request.html?mode=mail#request-form">Start a mail-in request</a>
-      <a href="tel:{{ site.phone | tel }}">Call or text {{ site.phone }}</a>
+      <a href="sms:{{ site.phone | tel }}">Text {{ site.phone }}</a>
     </div>
     <p class="small" style="margin:20px 0 0">Email <a href="mailto:{{ site.email }}">{{ site.email }}</a> · {{ site.hours }}</p>
   </div>

@@ -1,0 +1,82 @@
+---js
+{
+  layout: "base.njk",
+  permalink: "/estimate.html",
+  nav: "estimate",
+  title: "Repair Estimate Builder | FastFixIt Electronics",
+  ogTitle: "Build your repair estimate | FastFixIt Electronics",
+  description: "Pick your device and everything that's wrong to see what each repair usually costs. Diagnosis is free, and the written quote after it is final.",
+  scripts: ["data.js", "prices.js", "estimate-builder.js"],
+  styles: ["pages/estimate.css"],
+  schema: [
+    { "@type": "BreadcrumbList", itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://fastfixitelectronics.com/" },
+      { "@type": "ListItem", position: 2, name: "Estimate builder", item: "https://fastfixitelectronics.com/estimate.html" }
+    ] }
+  ]
+}
+---
+<div class="page-head">
+  <div class="wrap">
+    <p class="crumbs"><a href="./">Home</a> / Estimate builder</p>
+    <h1>Build your repair estimate</h1>
+    <p class="lede">Pick your device and check everything that's wrong. You'll see what each fix usually costs. Diagnosis is free, and the written quote I send after diagnosis is the final price.</p>
+  </div>
+</div>
+
+<section class="sec eb-sec" aria-label="Estimate builder">
+  <div class="wrap">
+    <div class="eb" data-eb>
+      <div class="eb-steps">
+        <fieldset class="eb-step">
+          <legend><span class="eb-num" aria-hidden="true">1</span> Device</legend>
+          <div class="eb-chips" data-eb-devices></div>
+        </fieldset>
+
+        <fieldset class="eb-step" data-eb-fault-step>
+          <legend><span class="eb-num" aria-hidden="true">2</span> What's wrong?</legend>
+          <p class="eb-hint" data-eb-fault-hint>Pick a device first.</p>
+          <div class="eb-checks" data-eb-faults></div>
+        </fieldset>
+
+        <fieldset class="eb-step" data-eb-addon-step>
+          <legend><span class="eb-num" aria-hidden="true">3</span> Add-ons <span class="eb-opt">(optional)</span></legend>
+          <p class="eb-hint" data-eb-addon-hint>Pick a device first.</p>
+          <div class="eb-checks" data-eb-addons></div>
+        </fieldset>
+      </div>
+
+      <aside class="eb-ticket" id="eb-ticket" aria-labelledby="eb-ticket-title" tabindex="-1">
+        <h2 id="eb-ticket-title">Your estimate</h2>
+        <p class="eb-device" data-eb-ticket-device>No device picked yet.</p>
+        <ul class="eb-lines" data-eb-lines></ul>
+        <p class="eb-empty" data-eb-empty>Check the problems on the left and they'll show up here with their starting prices.</p>
+        <dl class="eb-totals" data-eb-totals hidden>
+          <div class="eb-total"><dt>Known prices</dt><dd><span data-eb-known>$0</span> <small data-eb-parts hidden>+ parts</small></dd></div>
+          <div><dt>Quoted after diagnosis</dt><dd data-eb-quoted>0 items</dd></div>
+        </dl>
+        <p class="eb-fine">Estimate, not a quote. Diagnosis is free; you approve a written quote before any work.</p>
+        <div class="eb-actions" data-eb-actions hidden>
+          <a class="btn" href="request.html" data-eb-start>Start a repair with this</a>
+          <div class="eb-send">
+            <a class="btn btn-line" href="#" data-eb-sms>Text this to me</a>
+            <a class="btn btn-line" href="#" data-eb-email>Email it</a>
+          </div>
+          <div class="eb-tools">
+            <button type="button" class="eb-link" data-eb-copy>Copy summary</button>
+            <button type="button" class="eb-link" data-eb-reset>Start over</button>
+          </div>
+        </div>
+        <p class="eb-reset-only" data-eb-reset-wrap hidden><button type="button" class="eb-link" data-eb-reset>Start over</button></p>
+      </aside>
+    </div>
+
+    <div class="eb-bar" data-eb-bar hidden>
+      <p class="eb-bar-text" data-eb-bar-text></p>
+      <a class="btn btn-sm" href="#eb-ticket" data-eb-bar-link>See estimate</a>
+    </div>
+
+    <noscript><style>.eb{display:none}</style><p>The estimate builder needs JavaScript. See <a href="services.html">services and prices</a> or <a href="request.html">start a repair</a>.</p></noscript>
+    <p class="sr" aria-live="polite" data-eb-status></p>
+  </div>
+</section>

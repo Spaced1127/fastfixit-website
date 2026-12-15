@@ -3,7 +3,7 @@
   layout: "base.njk",
   permalink: "/404.html",
   title: "Page not found | FastFixIt Electronics",
-  description: "This page isn't here. Find services and prices, start a repair, or call or text.",
+  description: "This page isn't here. Find services and prices, start a repair, or text me.",
   noindex: true,
   baseHref: "/"
 }
@@ -20,7 +20,7 @@
       <div><dt>Home</dt><dd><a href="./">FastFixIt Electronics</a></dd></div>
       <div><dt>Prices</dt><dd><a href="services.html">Services &amp; prices</a></dd></div>
       <div><dt>Repair</dt><dd><a href="request.html">Start a repair</a></dd></div>
-      <div><dt>Call or text</dt><dd><a href="tel:{{ site.phone | tel }}">{{ site.phone }}</a></dd></div>
+      <div><dt>Text</dt><dd><a href="sms:{{ site.phone | tel }}">{{ site.phone }}</a></dd></div>
     </dl>
   </div>
 </section>
