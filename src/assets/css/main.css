@@ -254,7 +254,7 @@ strong { color: var(--ink); font-weight: 650; }
 .row2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 16px; }
 .row3 { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 0 16px; }
 @media (max-width: 600px) { .row2, .row3 { grid-template-columns: minmax(0, 1fr); } }
-input[type="text"], input[type="email"], input[type="tel"], input[type="password"], input[type="search"], select, textarea {
+input[type="text"], input[type="email"], input[type="tel"], input[type="password"], input[type="search"], input[type="date"], input[type="number"], select, textarea {
   width: 100%; min-height: 48px; padding: 11px 14px; border: 1.5px solid var(--line); border-radius: var(--r); background: var(--paper); color: var(--ink); font: 400 16px/1.4 var(--body);
 }
 textarea { min-height: 140px; resize: vertical; }
@@ -274,6 +274,13 @@ input:focus, select:focus, textarea:focus { outline: 3px solid color-mix(in srgb
 .photo-list { list-style: none; padding: 0; margin: 10px 0 0; }
 .photo-list li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: .9375rem; }
 .photo-remove { background: none; border: 0; color: var(--bad); font: 600 .875rem var(--body); cursor: pointer; padding: 4px; }
+
+/* Away notice (set from the admin Away tab) */
+.away { background: light-dark(#fff4d6, #3a2f10); color: light-dark(#3d2e00, #ffe7a3); border-bottom: 1px solid light-dark(#e8cf86, #5c4a1c); font-size: .9375rem; }
+.away-in { padding-top: 10px; padding-bottom: 10px; }
+.away strong { color: inherit; }
+.away-note { border-left: 4px solid #d9a91a; background: light-dark(#fff4d6, #3a2f10); color: light-dark(#3d2e00, #ffe7a3); padding: 14px 18px; border-radius: 0 var(--r) var(--r) 0; margin-bottom: 24px; }
+.away-note strong { color: inherit; }
 
 /* Footer */
 .foot { background: #000; color: #c3c8ce; padding: 56px 0 28px; font-size: .9375rem; }

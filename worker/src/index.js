@@ -17,6 +17,7 @@
 import { handleInventory } from "./inventory.js";
 import { handlePosts } from "./posts.js";
 import { handleQuotes } from "./quotes.js";
+import { handleAway, getActiveAway, prettyDay } from "./away.js";
 
 const MAX_BODY_BYTES = 12 * 1024 * 1024;
 const MAX_PHOTOS = 3;
@@ -59,6 +60,10 @@ export default {
         200,
         cors
       );
+    }
+
+    if (url.pathname === "/status" || url.pathname === "/admin/away") {
+      return handleAway(request, env, cors, url, { json, requireAdmin, clean, clip });
     }
 
     if (url.pathname === "/prices" || url.pathname === "/admin/prices" || url.pathname.startsWith("/quotes/") ||
@@ -991,13 +996,15 @@ async function sendShopEmail(env, record, attachments) {
 
 async function sendCustomerEmail(env, record) {
   const subject = `We got your repair request (${record.reference})`;
+  let away = null;
+  try { away = await getActiveAway(env); } catch (e) { away = null; }
   return resend(env, {
     from: env.FROM_EMAIL,
     to: [record.email],
     reply_to: String(env.TO_EMAIL || "").split(",")[0].trim(),
     subject,
-    html: customerHtml(record, env),
-    text: customerText(record, env)
+    html: withAwayHtml(customerHtml(record, env), away),
+    text: withAwayText(customerText(record, env), away)
   });
 }
 
@@ -1146,6 +1153,21 @@ function shopText(record, env) {
 
   lines.push("Details:", record.details);
   return lines.join("\n");
+}
+
+// When the owner has an Away notice on, put it at the top of the auto-reply.
+function awayLine(away) {
+  if (!away) return "";
+  const back = away.until ? ` Away through ${prettyDay(away.until)}.` : "";
+  return `${away.title}: ${away.message}${back}`;
+}
+function withAwayText(text, away) {
+  return away ? `${awayLine(away)}\n\n${text}` : text;
+}
+function withAwayHtml(html, away) {
+  if (!away) return html;
+  const note = `<p style="margin:0 0 16px;padding:14px;background:#fff4d6;border:1px solid #e8cf86;border-radius:8px;font:15px/1.6 Arial,sans-serif;color:#17191c">${escapeHtml(awayLine(away)).replace(/\n/g, "<br>")}</p>`;
+  return html.replace(/(<tr><td style="padding:24px">)/, `$1${note}`);
 }
 
 function customerHtml(record, env) {

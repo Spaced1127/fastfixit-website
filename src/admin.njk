@@ -6,7 +6,7 @@
   description: "Private admin: repair requests, consoles for sale and guides.",
   noindex: true,
   bare: true,
-  scripts: ["admin.js", "admin-sale.js", "vendor/markdown-it.min.js", "admin-guides.js", "data.js", "admin-quotes.js", "admin-prices.js"],
+  scripts: ["admin.js", "admin-sale.js", "vendor/markdown-it.min.js", "admin-guides.js", "data.js", "admin-quotes.js", "admin-prices.js", "admin-away.js"],
   styles: ["pages/admin.css"]
 }
 ---
@@ -44,6 +44,7 @@
       <button class="adm-tab" type="button" role="tab" id="tab-guides" aria-controls="panel-guides" aria-selected="false" tabindex="-1" data-tab="guides">Guides</button>
       <button class="adm-tab" type="button" role="tab" id="tab-quotes" aria-controls="panel-quotes" aria-selected="false" tabindex="-1" data-tab="quotes">Quotes <span class="adm-tab__count" data-q-count hidden></span></button>
       <button class="adm-tab" type="button" role="tab" id="tab-prices" aria-controls="panel-prices" aria-selected="false" tabindex="-1" data-tab="prices">Prices</button>
+      <button class="adm-tab" type="button" role="tab" id="tab-away" aria-controls="panel-away" aria-selected="false" tabindex="-1" data-tab="away">Away <span class="adm-tab__count" data-away-badge hidden>On</span></button>
     </div>
     <button class="btn btn-line btn--sm" type="button" data-admin-signout>Sign out</button>
   </div>
@@ -376,6 +377,43 @@
       <div class="p-savebar">
         <button class="btn" type="submit" data-p-save>Save prices</button>
         <span class="p-dirty muted" data-p-dirty aria-live="polite"></span>
+      </div>
+    </form>
+  </section>
+
+  <section class="adm-panel" role="tabpanel" id="panel-away" aria-labelledby="tab-away" data-panel="away" hidden>
+    <p class="muted adm-panel__intro">Closed or out of town? Turn this on and every page shows a notice, the repair form explains when you'll reply, and the automatic email to customers mentions it. It turns itself off after the end date.</p>
+    <div class="sale-status" data-away-status role="status" aria-live="polite" tabindex="-1"></div>
+    <form class="form away-form" data-away-form novalidate>
+      <label class="choice away-toggle"><input type="checkbox" data-away-enabled> <span><strong>Show the away notice</strong></span></label>
+      <div class="field">
+        <label for="away-title">Headline</label>
+        <input type="text" id="away-title" maxlength="80" placeholder="I'm away" data-away-title>
+      </div>
+      <div class="field">
+        <label for="away-message">Message</label>
+        <span class="hint">Keep it short. Example: "I'm out of town and not taking drop-offs. Texts and requests will be answered when I'm back."</span>
+        <textarea id="away-message" maxlength="600" rows="4" data-away-message></textarea>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="away-from">Starts</label>
+          <span class="hint">Leave empty to start now.</span>
+          <input type="date" id="away-from" data-away-from>
+        </div>
+        <div class="field">
+          <label for="away-until">Away through</label>
+          <span class="hint">Your last day away. It turns off the day after. Leave empty to keep it on until you switch it off.</span>
+          <input type="date" id="away-until" data-away-until>
+        </div>
+      </div>
+      <div class="field">
+        <span class="label">Preview</span>
+        <div class="away away-preview" data-away-preview><div class="away-in"><strong data-away-pt>I'm away.</strong> <span data-away-pm></span></div></div>
+      </div>
+      <div class="actions">
+        <button class="btn" type="submit" data-away-save>Save</button>
+        <span class="muted" data-away-state aria-live="polite"></span>
       </div>
     </form>
   </section>
