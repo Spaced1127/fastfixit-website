@@ -117,5 +117,5 @@ function isActive(away) {
 function publicAway(away) {
   const active = isActive(away);
   if (!active) return { active: false };
-  return { active: true, title: away.title, message: away.message, from: away.from, until: away.until };
+  return { active: true, title: away.title, message: away.message };
 }

@@ -52,7 +52,7 @@
     var KEY = "ffi-away";
     function show(a) {
       if (!a || !a.active) return;
-      var back = a.until ? " Away through " + prettyDay(a.until) + "." : "";
+      var back = "";  // dates are for scheduling only; customers just see the message
       var bar = document.createElement("div");
       bar.className = "away";
       bar.setAttribute("role", "status");

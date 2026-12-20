@@ -69,7 +69,7 @@
 
   function preview() {
     var title = el.title.value.trim() || "I'm away";
-    var back = el.until.value ? " Away through " + prettyDay(el.until.value) + "." : "";
+    var back = "";  // customers don't see the dates
     el.pt.textContent = title + ".";
     el.pm.textContent = " " + (el.message.value.trim() || "Your message shows here.") + back;
   }

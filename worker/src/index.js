@@ -17,7 +17,7 @@
 import { handleInventory } from "./inventory.js";
 import { handlePosts } from "./posts.js";
 import { handleQuotes } from "./quotes.js";
-import { handleAway, getActiveAway, prettyDay } from "./away.js";
+import { handleAway, getActiveAway } from "./away.js";
 
 const MAX_BODY_BYTES = 12 * 1024 * 1024;
 const MAX_PHOTOS = 3;
@@ -1158,7 +1158,7 @@ function shopText(record, env) {
 // When the owner has an Away notice on, put it at the top of the auto-reply.
 function awayLine(away) {
   if (!away) return "";
-  const back = away.until ? ` Away through ${prettyDay(away.until)}.` : "";
+  const back = ""; // dates are for scheduling only, not shown to customers
   return `${away.title}: ${away.message}${back}`;
 }
 function withAwayText(text, away) {
