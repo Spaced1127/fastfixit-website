@@ -72,7 +72,7 @@
         var h = document.createElement("strong");
         h.textContent = a.title + ". ";
         notes[i].appendChild(h);
-        notes[i].appendChild(document.createTextNode(a.message + back + " You can still send a request; I'll reply when I'm back."));
+        notes[i].appendChild(document.createTextNode(a.message + back));
         notes[i].hidden = false;
       }
     }
